@@ -117,6 +117,10 @@
     --rm-label-m-line: 22px;
     --rm-label-s-size: 12px;
     --rm-label-s-line: 18px;
+    --rm-label-xs-size: 10px;
+    --rm-label-xs-line: 16px;
+    --rm-label-xxs-size: 8px;
+    --rm-label-xxs-line: 12px;
     --rm-label-weight: 600;
 
     /* Radius */

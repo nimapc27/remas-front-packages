@@ -10,7 +10,7 @@ Total: **35 / 35**.
 | 1   | Color                        | `tokens.css`                  | 2026-12-13   | Extracted from Figma (`--rm-*`, `@layer ui`, includes Alert info/warning tokens)                     |
 | 2   | Button                       | `Button`, `ButtonLoading`     | 2026-12-24   | Synced with `.fig` `4:69` (`success`/`unsuccess` variants, `2xl` size, SM `r=6px`, MD/LG/XL `r=8px`) |
 | 3   | Icon Button                  | `IconButton`                  | 2026-12-24   | Wraps `Button` with `iconOnly` (supports `success`/`unsuccess` and `2xl` `64×64`)                    |
-| 4   | Typography                   | `Typography`                  | 2026-12-13   | Kalameh / label / body / headline scale                                                              |
+| 4   | Typography                   | `Typography`                  | 2026-12-25   | Full Figma scale (`Display`, `Headline` responsive, `Title`, `Body`, `Label` + XS/XXS tokens)        |
 | 5   | Textfield                    | `TextField`                   | 2026-12-13   | Label, helper, error, RTL icons                                                                      |
 | 6   | Tags                         | `Tag`                         | 2026-12-13   | Semantic status/category tags                                                                        |
 | 7   | Badge                        | `Badge`                       | 2026-12-13   | Dot & counter badge                                                                                  |
