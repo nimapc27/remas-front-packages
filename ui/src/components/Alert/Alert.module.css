@@ -1,0 +1,57 @@
+@layer ui {
+  .alert {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: var(--rm-radius-angle);
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .info {
+    background-color: var(--Base-System-Info-L);
+    border-color: var(--Border-Divider-CTA);
+    color: var(--Text-Strong);
+  }
+
+  .success {
+    background-color: var(--Base-System-Success-L);
+    border-color: var(--Icon-Success);
+    color: var(--Icon-Success);
+  }
+
+  .warning {
+    background-color: var(--Base-System-Warning-L);
+    border-color: var(--Surface-Containers-Secondary);
+    color: var(--Text-Strong);
+  }
+
+  .error {
+    background-color: var(--Base-System-Error-L);
+    border-color: var(--Icon-Error);
+    color: var(--Icon-Error);
+  }
+
+  .content {
+    display: grid;
+    gap: 2px;
+  }
+
+  .title {
+    font-weight: var(--rm-label-weight);
+  }
+
+  .close {
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: 18px;
+    line-height: 1;
+    padding: 2px;
+    cursor: pointer;
+  }
+}

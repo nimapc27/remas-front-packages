@@ -1,0 +1,185 @@
+@layer ui {
+  .button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-sizing: border-box;
+    margin: 0;
+    border: 1px solid transparent;
+    background-color: transparent;
+    font-family: inherit;
+    font-weight: var(--rm-label-weight);
+    letter-spacing: 0;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    overflow: hidden;
+    appearance: none;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      opacity 0.2s ease;
+  }
+
+  .button:focus-visible {
+    outline: 2px solid var(--Border-Divider-CTA);
+    outline-offset: 2px;
+  }
+
+  /* Figma spec: 4% black overlay on hover (Surface/Containers/Hover: #1617190a) */
+  .button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: transparent;
+    pointer-events: none;
+    transition: background-color 0.2s ease;
+    z-index: 1;
+  }
+
+  .button:hover:not(:disabled):not([data-loading="true"])::after {
+    background-color: var(--Surface-Containers-Hover);
+  }
+
+  .button > svg {
+    flex-shrink: 0;
+  }
+
+  /* Sizes (exact Figma heights from node 4:69) */
+  .sm {
+    height: 32px;
+    padding-inline: 12px;
+    font-size: var(--rm-label-s-size);
+    line-height: var(--rm-label-s-line);
+    gap: 8px;
+  }
+
+  .sm.angle {
+    border-radius: 6px;
+  }
+
+  .md {
+    height: 40px;
+    padding-inline: 16px;
+    font-size: var(--rm-label-m-size);
+    line-height: var(--rm-label-m-line);
+    gap: 8px;
+  }
+
+  .lg {
+    height: 48px;
+    padding-inline: 20px;
+    font-size: var(--rm-label-l-size);
+    line-height: var(--rm-label-l-line);
+    gap: 8px;
+  }
+
+  .xl {
+    height: 56px;
+    padding-inline: 24px;
+    font-size: var(--rm-label-l-size);
+    line-height: var(--rm-label-l-line);
+    gap: 8px;
+  }
+
+  .xxl {
+    height: 64px;
+    padding-inline: 28px;
+    font-size: var(--rm-label-l-size);
+    line-height: var(--rm-label-l-line);
+    gap: 8px;
+  }
+
+  /* Corner variants */
+  .angle {
+    border-radius: var(--rm-radius-angle);
+  }
+
+  .round {
+    border-radius: var(--rm-radius-round);
+  }
+
+  /* Width / Icon-only modifiers */
+  .fullWidth {
+    width: 100%;
+  }
+
+  .iconOnly {
+    padding-inline: 0;
+    aspect-ratio: 1 / 1;
+  }
+
+  /* Style variants */
+  .primary {
+    background-color: var(--Surface-Containers-Primary);
+    color: var(--Text-On-Color);
+    border-color: var(--Surface-Containers-Primary);
+  }
+
+  .secondary {
+    background-color: var(--Surface-Containers-Secondary);
+    color: var(--Text-On-Color);
+    border-color: var(--Surface-Containers-Secondary);
+  }
+
+  .tertiary {
+    background-color: var(--Surface-Background-BG-1);
+    color: var(--Icon-Normal);
+    border-color: var(--Border-Divider-Soft);
+  }
+
+  .outline {
+    background-color: transparent;
+    color: var(--Icon-Normal);
+    border-color: var(--Border-Divider-Strong);
+  }
+
+  .p-outline {
+    background-color: var(--Surface-Containers-Primary-Light);
+    color: var(--Text-CTA-P);
+    border-color: var(--Border-Divider-CTA);
+  }
+
+  .on-color {
+    background-color: var(--Surface-Background-BG-1);
+    color: var(--Text-Strong);
+    border-color: transparent;
+  }
+
+  .text {
+    background-color: transparent;
+    color: var(--Text-CTA-P);
+    border-color: transparent;
+  }
+
+  .success {
+    background-color: var(--Base-System-Success-L);
+    color: var(--Text-Strong);
+    border-color: transparent;
+  }
+
+  .unsuccess {
+    background-color: var(--Base-System-Error-L);
+    color: var(--Text-Strong);
+    border-color: transparent;
+  }
+
+  /* Disabled state (matches Figma Style=Disabled) */
+  .button:disabled {
+    background-color: var(--Surface-Containers-Deactive);
+    color: var(--Text-Disable);
+    border-color: var(--Border-Divider-Soft);
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .text:disabled {
+    background-color: transparent;
+    border-color: transparent;
+  }
+}

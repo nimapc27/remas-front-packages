@@ -1,0 +1,22 @@
+{
+  "name": "@remas/utils",
+  "version": "0.2.2",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "type-check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26",
+    "typescript": "^7.1"
+  },
+  "dependencies": {
+    "date-fns": "^4.4.0",
+    "date-fns-jalali": "^4.4.0-2"
+  }
+}

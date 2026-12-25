@@ -1,0 +1,24 @@
+@layer ui {
+  .bubble {
+    max-width: 75%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .incoming {
+    justify-self: start;
+    background-color: var(--Surface-Background-BG-2);
+    color: var(--Text-Normal);
+    border-start-start-radius: 4px;
+  }
+
+  .outgoing {
+    justify-self: end;
+    background-color: var(--Surface-Containers-Primary);
+    color: var(--Text-On-Color);
+    border-start-end-radius: 4px;
+  }
+}

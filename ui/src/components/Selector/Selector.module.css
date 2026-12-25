@@ -1,0 +1,67 @@
+@layer ui {
+  .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--Text-Normal);
+    cursor: pointer;
+  }
+
+  .input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--Surface-Containers-Primary);
+    cursor: inherit;
+  }
+
+  .label:has(.input:disabled) {
+    color: var(--Text-Disable);
+    cursor: not-allowed;
+  }
+
+  .switch {
+    appearance: none;
+    position: relative;
+    width: 40px;
+    height: 22px;
+    margin: 0;
+    border-radius: var(--rm-radius-round);
+    background-color: var(--Border-Divider-Normal);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .switch::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 3px;
+    inset-inline-start: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: var(--Surface-Background-BG-1);
+    transition: inset-inline-start 0.2s ease;
+  }
+
+  .switch:checked {
+    background-color: var(--Surface-Containers-Primary);
+  }
+
+  .switch:checked::after {
+    inset-inline-start: 21px;
+  }
+
+  .switch:disabled {
+    background-color: var(--Surface-Containers-Deactive);
+    cursor: not-allowed;
+  }
+
+  .switch:focus-visible {
+    outline: 2px solid var(--Border-Divider-CTA);
+    outline-offset: 2px;
+  }
+}

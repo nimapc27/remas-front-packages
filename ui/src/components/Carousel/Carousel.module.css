@@ -1,0 +1,15 @@
+@layer ui {
+  .track {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    padding-bottom: 4px;
+  }
+
+  .track > * {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+}

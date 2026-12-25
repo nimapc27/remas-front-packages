@@ -1,0 +1,24 @@
+{
+  "name": "@remas/icons",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/icons/*.tsx"
+  },
+  "scripts": {
+    "type-check": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "dependencies": {
+    "iconsax-reactjs": "^0.0.8"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "typescript": "^7.1"
+  }
+}

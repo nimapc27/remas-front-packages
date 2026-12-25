@@ -1,0 +1,99 @@
+@layer ui {
+  .typography {
+    margin: 0;
+    font-family: inherit;
+    letter-spacing: 0;
+  }
+
+  .headlineL {
+    font-size: 32px;
+    line-height: 48px;
+    font-weight: 700;
+  }
+
+  .headlineM {
+    font-size: 24px;
+    line-height: 36px;
+    font-weight: 700;
+  }
+
+  .titleL {
+    font-size: 20px;
+    line-height: 30px;
+    font-weight: 600;
+  }
+
+  .titleM {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+  }
+
+  .bodyL {
+    font-size: 16px;
+    line-height: 26px;
+    font-weight: 400;
+  }
+
+  .bodyM {
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: 400;
+  }
+
+  .labelL {
+    font-size: var(--rm-label-l-size);
+    line-height: var(--rm-label-l-line);
+    font-weight: var(--rm-label-weight);
+  }
+
+  .labelM {
+    font-size: var(--rm-label-m-size);
+    line-height: var(--rm-label-m-line);
+    font-weight: var(--rm-label-weight);
+  }
+
+  .labelS {
+    font-size: var(--rm-label-s-size);
+    line-height: var(--rm-label-s-line);
+    font-weight: var(--rm-label-weight);
+  }
+
+  .strong {
+    color: var(--Text-Strong);
+  }
+
+  .normal {
+    color: var(--Text-Normal);
+  }
+
+  .soft {
+    color: var(--Icon-Soft);
+  }
+
+  .cta {
+    color: var(--Text-CTA-P);
+  }
+
+  .onColor {
+    color: var(--Text-On-Color);
+  }
+
+  .success {
+    color: var(--Icon-Success);
+  }
+
+  .error {
+    color: var(--Icon-Error);
+  }
+
+  .disable {
+    color: var(--Text-Disable);
+  }
+
+  .truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

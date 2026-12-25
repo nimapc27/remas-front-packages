@@ -1,0 +1,46 @@
+@layer ui {
+  .cardsList {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px;
+    border-radius: 20px;
+    background-color: var(--Base-Primary-Primary-6);
+    font-family: inherit;
+  }
+
+  .disabled {
+    background-color: var(--Border-Divider-Soft);
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .title {
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: var(--rm-label-weight);
+    color: var(--Text-Normal);
+  }
+
+  .items {
+    display: flex;
+    gap: 12px;
+  }
+
+  .vertical {
+    flex-direction: column;
+  }
+
+  .horizontal {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}

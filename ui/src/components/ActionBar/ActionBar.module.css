@@ -1,0 +1,12 @@
+@layer ui {
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border-top: 1px solid var(--Border-Divider-Soft);
+    background-color: var(--Surface-Background-BG-1);
+    font-family: inherit;
+  }
+}

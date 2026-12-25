@@ -1,0 +1,56 @@
+@layer ui {
+  .group {
+    border: 1px solid var(--Border-Divider-Normal);
+    border-radius: 12px;
+    background-color: var(--Surface-Background-BG-1);
+    overflow: hidden;
+    font-family: inherit;
+  }
+
+  .item + .item {
+    border-top: 1px solid var(--Border-Divider-Normal);
+  }
+
+  .summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 64px;
+    padding: 16px 20px;
+    color: var(--Text-Strong);
+    font-size: var(--rm-label-m-size);
+    line-height: var(--rm-label-m-line);
+    font-weight: var(--rm-label-weight);
+    cursor: pointer;
+    list-style: none;
+    transition: background-color 0.2s ease;
+  }
+
+  .summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .summary:hover {
+    background-color: var(--Surface-Containers-Hover);
+  }
+
+  .summary::after {
+    content: "+";
+    font-size: 20px;
+    line-height: 1;
+    color: var(--Icon-Normal);
+    transition: transform 0.2s ease;
+  }
+
+  .item[open] > .summary::after {
+    content: "−";
+  }
+
+  .content {
+    padding: 0 20px 16px;
+    color: var(--Text-Normal);
+    font-size: 14px;
+    line-height: 22px;
+  }
+}

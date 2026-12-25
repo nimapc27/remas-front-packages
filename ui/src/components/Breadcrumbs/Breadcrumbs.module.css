@@ -1,0 +1,40 @@
+@layer ui {
+  .list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: inherit;
+    font-size: var(--rm-label-s-size);
+    line-height: var(--rm-label-s-line);
+    color: var(--Icon-Soft);
+  }
+
+  .item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .item:not(:last-child)::after {
+    content: "/";
+    color: var(--Border-Divider-Normal);
+  }
+
+  .link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .link:hover {
+    color: var(--Text-CTA-P);
+  }
+
+  .current {
+    color: var(--Text-Strong);
+    font-weight: var(--rm-label-weight);
+  }
+}

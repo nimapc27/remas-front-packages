@@ -1,0 +1,47 @@
+@layer ui {
+  .track {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--rm-radius-round);
+    background-color: var(--Border-Divider-Soft);
+  }
+
+  .track::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: var(--rm-progress, 0%);
+    border-radius: inherit;
+    transition: width 0.25s ease;
+  }
+
+  .sm {
+    height: 4px;
+  }
+
+  .md {
+    height: 8px;
+  }
+
+  .lg {
+    height: 12px;
+  }
+
+  .primary::after {
+    background-color: var(--Surface-Containers-Primary);
+  }
+
+  .secondary::after {
+    background-color: var(--Surface-Containers-Secondary);
+  }
+
+  .success::after {
+    background-color: var(--Icon-Success);
+  }
+
+  .error::after {
+    background-color: var(--Icon-Error);
+  }
+}

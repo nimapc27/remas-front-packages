@@ -1,0 +1,12 @@
+export * from "iconsax-reactjs";
+export { default as BankMellat } from "./icons/BankMellat";
+export { default as BankMelli } from "./icons/BankMelli";
+export { default as BankParsian } from "./icons/BankParsian";
+export { default as BankPasargad } from "./icons/BankPasargad";
+export { default as BankSaderat } from "./icons/BankSaderat";
+export { default as BankSaman } from "./icons/BankSaman";
+export { default as BankSepah } from "./icons/BankSepah";
+export { default as BankTejarat } from "./icons/BankTejarat";
+export { default as RemasEmblem } from "./icons/RemasEmblem";
+export { default as RemasLogo } from "./icons/RemasLogo";
+export { default as RemasWordmark } from "./icons/RemasWordmark";

@@ -1,0 +1,62 @@
+@layer ui {
+  .list {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: inherit;
+  }
+
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    color: var(--Icon-Soft);
+    font-size: var(--rm-label-s-size);
+    font-weight: var(--rm-label-weight);
+  }
+
+  .step:not(:last-child)::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: var(--Border-Divider-Normal);
+  }
+
+  .dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid var(--Border-Divider-Normal);
+    flex-shrink: 0;
+  }
+
+  .active {
+    color: var(--Text-CTA-P);
+  }
+
+  .active .dot {
+    border-color: var(--Surface-Containers-Primary);
+    background-color: var(--Surface-Containers-Primary-Light);
+  }
+
+  .done {
+    color: var(--Text-Strong);
+  }
+
+  .done .dot {
+    border-color: var(--Surface-Containers-Primary);
+    background-color: var(--Surface-Containers-Primary);
+    color: var(--Text-On-Color);
+  }
+
+  .done:not(:last-child)::after {
+    background-color: var(--Surface-Containers-Primary);
+  }
+}

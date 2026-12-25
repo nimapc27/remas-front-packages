@@ -1,0 +1,107 @@
+@layer ui {
+  .infoBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-radius: var(--rm-radius-angle);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--Text-Normal);
+  }
+
+  .sm {
+    padding: 8px 16px;
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .md {
+    padding: 8px 16px;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .lg {
+    align-items: flex-start;
+    padding: 16px;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .remas {
+    border-radius: var(--rm-radius-angle);
+  }
+
+  .meltedGold {
+    border-radius: 16px;
+  }
+
+  .lightGold {
+    background-color: var(--Surface-Containers-Secondary-Light);
+    color: var(--Text-Normal);
+  }
+
+  .lightGreen {
+    background-color: var(--Base-Primary-Primary-6);
+    color: var(--Text-Normal);
+  }
+
+  .gold {
+    background-color: var(--Base-Secondary-Secondary-3);
+    color: var(--Text-On-Color);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.06);
+  }
+
+  .green {
+    background-color: var(--Base-Primary-Primary-4);
+    color: var(--Text-On-Color);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.06);
+  }
+
+  .content {
+    display: grid;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .title {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 700;
+  }
+
+  .body {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .prefix {
+    font-weight: var(--rm-label-weight);
+  }
+
+  .icon {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .close {
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: 18px;
+    line-height: 1;
+    padding: 2px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+}

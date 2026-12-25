@@ -1,0 +1,11 @@
+@layer ui {
+  .footer {
+    padding: 24px 20px;
+    border-top: 1px solid var(--Border-Divider-Soft);
+    background-color: var(--Surface-Background-BG-2);
+    color: var(--Text-Normal);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 22px;
+  }
+}

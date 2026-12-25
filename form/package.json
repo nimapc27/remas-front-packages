@@ -1,0 +1,29 @@
+{
+  "name": "@remas/form",
+  "version": "0.2.6",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/fields/*.tsx"
+  },
+  "scripts": {
+    "type-check": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "formik": ">=2",
+    "react": ">=18"
+  },
+  "dependencies": {
+    "@remas/ui": "workspace:*",
+    "@remas/utils": "workspace:*",
+    "react-imask": "^7.6.1"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "^11.0.5",
+    "@types/react": "^19",
+    "formik": "^2.4.9",
+    "typescript": "^7.1"
+  }
+}

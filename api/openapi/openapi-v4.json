@@ -1,0 +1,1195 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "Remas gallery",
+    "description": "Description for the example Web API",
+    "version": "4.0"
+  },
+  "paths": {
+    "/v4/Account/RequestOTP": {
+      "post": {
+        "tags": ["Account"],
+        "summary": "ارسال کد تأیید ورود",
+        "description": "اگر مشتری با این شماره نباشد، در این مرحله ساخته نمی‌شود و فقط کد یکبارمصرف پیامک می‌شود.\r\nشماره اجباری است و باید الگوی موبایل ایران را داشته باشد.\r\nاگر کد منقضی‌نشده وجود داشته باشد باز هم پاسخ 200 با پیام «کد قبلا ارسال شده است» برمی‌گردد.\r\nخطای الگوی شماره، قبل از اکشن، ValidationProblemDetails است. خطای سرویس، پوشش Message/Success است.",
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Authentication.SendOtpCodeCommand"
+              },
+              "example": {
+                "MobileNumber": "09121234567"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Authentication.SendOtpCodeCommand"
+              },
+              "example": {
+                "MobileNumber": "09121234567"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Authentication.SendOtpCodeCommand"
+              },
+              "example": {
+                "MobileNumber": "09121234567"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Authentication.SendOtpCodeCommand"
+              },
+              "example": {
+                "MobileNumber": "09121234567"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Remas.API.Swagger.ApiSuccessResponse`1[Application.Features.Authentication.RequestOTPDto]"
+                },
+                "example": {
+                  "Message": "کد قبلا ارسال شده است",
+                  "Success": true,
+                  "Content": {
+                    "IsNewCustomer": false
+                  },
+                  "Meta": null
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "نامعتبر",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Remas.API.Swagger.ApiFailureResponse"
+                },
+                "example": {
+                  "Message": "لطفا شماره موبایل را وارد کنید.",
+                  "Success": false,
+                  "Content": null,
+                  "Meta": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v4/Account/LoginWithOTP": {
+      "post": {
+        "tags": ["Account"],
+        "summary": "ورود با کد یکبارمصرف",
+        "description": "کد و شماره را بررسی می‌کند. اگر کد درست باشد و مشتری وجود نداشته باشد، مشتری و آدرس پیش‌فرض ساخته می‌شوند.\r\nدر موفقیت، Content شامل توکن JWT و IsNewCustomer است. IsNewCustomer فقط وقتی true است که در همین درخواست مشتری ساخته شده باشد.\r\nکد نادرست پیام بررسی کد را می‌دهد و مسدود بودن پیام «با پشتیبانی تماس بگیرید» می‌دهد.",
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Customers.Queries.CheckCustomerCodeVM"
+              },
+              "example": {
+                "MobileNumber": "09121234567",
+                "Code": "12345",
+                "RefCode": ""
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Customers.Queries.CheckCustomerCodeVM"
+              },
+              "example": {
+                "MobileNumber": "09121234567",
+                "Code": "12345",
+                "RefCode": ""
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Customers.Queries.CheckCustomerCodeVM"
+              },
+              "example": {
+                "MobileNumber": "09121234567",
+                "Code": "12345",
+                "RefCode": ""
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Customers.Queries.CheckCustomerCodeVM"
+              },
+              "example": {
+                "MobileNumber": "09121234567",
+                "Code": "12345",
+                "RefCode": ""
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Remas.API.Swagger.ApiSuccessResponse`1[Application.Features.Authentication.LoginWithOtpDto]"
+                },
+                "example": {
+                  "Message": "عملیات با موفقیت انجام شد",
+                  "Success": true,
+                  "Content": {
+                    "Token": "sample.jwt.token",
+                    "IsNewCustomer": false
+                  },
+                  "Meta": null
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "نامعتبر",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Remas.API.Swagger.ApiFailureResponse"
+                },
+                "example": {
+                  "Message": "لطفا کد را درست وارد کنید",
+                  "Success": false,
+                  "Content": null,
+                  "Meta": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v4/Account/forgot-password": {
+      "post": {
+        "tags": ["Account"],
+        "summary": "ارسال کد بازیابی",
+        "description": "اگر مشتری با این شماره وجود نداشته باشد کد ارسال نمی‌شود و پاسخ 400 با پیام «مشتری یافت نشد» است.\r\nاگر مشتری وجود داشته باشد کد یکبارمصرف ارسال می‌شود و پاسخ فقط پیام نتیجه است.\r\nشماره اجباری است و باید الگوی موبایل ایران را داشته باشد.",
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Authentication.SendOtpCodeCommand"
+              },
+              "example": {
+                "MobileNumber": "09121234567"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Authentication.SendOtpCodeCommand"
+              },
+              "example": {
+                "MobileNumber": "09121234567"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Authentication.SendOtpCodeCommand"
+              },
+              "example": {
+                "MobileNumber": "09121234567"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Authentication.SendOtpCodeCommand"
+              },
+              "example": {
+                "MobileNumber": "09121234567"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Remas.API.Swagger.ApiSuccessResponse`1[System.Object]"
+                },
+                "example": {
+                  "Message": "عملیات با موفقیت انجام شد",
+                  "Success": true,
+                  "Content": null,
+                  "Meta": null
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "نامعتبر",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Remas.API.Swagger.ApiFailureResponse"
+                },
+                "example": {
+                  "Message": "مشتری یافت نشد",
+                  "Success": false,
+                  "Content": null,
+                  "Meta": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v4/Brand": {
+      "get": {
+        "tags": ["Brand"],
+        "summary": "برگرداندن برند ها",
+        "description": "برندها را صفحه‌بندی‌شده برمی‌گرداند. PageNumber و PageSize اختیاری‌اند. Content فهرست برند و Meta فراداده سرویس است. مسیر 400 ندارد.",
+        "parameters": [
+          {
+            "name": "PageNumber",
+            "in": "query",
+            "description": "اختیاری. شماره صفحه. اگر ارسال نشود سرویس پیش‌فرض خودش را به کار می‌برد.",
+            "schema": {
+              "type": "integer",
+              "description": "اختیاری. شماره صفحه. اگر ارسال نشود سرویس پیش‌فرض خودش را به کار می‌برد.",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "description": "اختیاری. تعداد در صفحه.",
+            "schema": {
+              "type": "integer",
+              "description": "اختیاری. تعداد در صفحه.",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Remas.API.Swagger.ApiSuccessResponse`1[System.Collections.Generic.List`1[Application.Features.ProductBrands.Queries.GetAllProductBrand.GetProductBrandsDto]]"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v4/BusinessPartnerCredential": {
+      "post": {
+        "tags": ["BusinessPartnerCredential"],
+        "summary": "ثبت یا ویرایش مشخصات همکار عمده",
+        "description": "مشتری از توکن Bearer شناسایی می‌شود. CityId، NickName و Type در فرم multipart/form-data اجباری هستند.\r\nبرای حفظ شماره جواز و لینک مجوز در ویرایش، مقدار قبلی آن‌ها را هم بفرستید. ارسال دوباره تصویر لازم نیست.\r\nContent در پاسخ موفق، شناسه رکورد مدارک همکار است.",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "CityId": {
+                    "type": "integer",
+                    "description": "شناسه شهر محل فعالیت. باید مثبت و در فهرست شهرها موجود باشد.",
+                    "format": "int32"
+                  },
+                  "NickName": {
+                    "type": "string",
+                    "description": "نام تجاری همکار. مقدار خالی یا فقط شامل فاصله پذیرفته نمی‌شود."
+                  },
+                  "Type": {
+                    "enum": [0, 1, 2, 3],
+                    "type": "integer",
+                    "description": "نوع همکار عمده. ۱ برای ویترین‌دار، ۲ برای آنلاین‌شاپ و ۳ برای پخش‌کننده است.\n\nمقادیر مجاز:\n* `0` = None — بدون نوع همکاری\n* `1` = Retailer — ویترین‌دار\n* `2` = OnlineShop — فروشگاه اینترنتی\n* `3` = Distributor — پخش‌کننده",
+                    "format": "int32"
+                  },
+                  "BusinessLicenseNumber": {
+                    "type": "string",
+                    "description": "شماره جواز کسب، حداکثر ۲۰ کاراکتر. ارسال نکردن آن هنگام ویرایش، شماره قبلی را پاک می‌کند.",
+                    "nullable": true
+                  },
+                  "BusinessLicenseImage": {
+                    "type": "string",
+                    "description": "تصویر جواز کسب با پسوند jpg، jpeg یا png و حجم حداکثر ۵ مگابایت. در صورت ارسال نکردن فایل، تصویر قبلی حفظ می‌شود.",
+                    "format": "binary",
+                    "nullable": true
+                  },
+                  "EnamadUrl": {
+                    "type": "string",
+                    "description": "لینک مجوز، حداکثر ۵۰۰ کاراکتر. ارسال نکردن آن هنگام ویرایش، لینک قبلی را پاک می‌کند.",
+                    "nullable": true
+                  },
+                  "NationalCode": {
+                    "type": "string",
+                    "description": "کد ملی، ارسال نکردن آن هنگام ویرایش، کد قبلی را پاک می‌کند.",
+                    "nullable": true
+                  }
+                }
+              },
+              "example": "اس ام اس ارسال نشد",
+              "encoding": {
+                "CityId": {
+                  "style": "form"
+                },
+                "NickName": {
+                  "style": "form"
+                },
+                "Type": {
+                  "style": "form"
+                },
+                "BusinessLicenseNumber": {
+                  "style": "form"
+                },
+                "BusinessLicenseImage": {
+                  "style": "form"
+                },
+                "EnamadUrl": {
+                  "style": "form"
+                },
+                "NationalCode": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Remas.API.Swagger.ApiSuccessResponse`1[System.Int64]"
+                },
+                "example": {
+                  "Message": "عملیات با موفقیت انجام شد",
+                  "Success": true,
+                  "Content": 125,
+                  "Meta": null
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "نامعتبر",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Remas.API.Swagger.ApiFailureResponse"
+                },
+                "example": {
+                  "Message": "شهر انتخاب شده معتبر نیست.",
+                  "Success": false,
+                  "Content": null,
+                  "Meta": null
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "توکن Bearer ارسال نشده یا نامعتبر است."
+          }
+        }
+      }
+    },
+    "/v4/Collection": {
+      "get": {
+        "tags": ["Collection"],
+        "summary": "فهرست کالکشن‌های فروش عمده",
+        "description": "بدون توکن و بدون ورودی قابل فراخوانی است.\r\nContent فهرست بازه‌های وزنی است. هر بازه Title و حداکثر ۴ کالکشن دارد.\r\nبازه‌ای که کالکشن نداشته باشد در خروجی نمی‌آید.\r\nهر کالکشن شامل Id، Title، Weight، Count، ImageCover و حداکثر ۴ تصویر است و فهرست محصولات ندارد.\r\nنتیجه تا ۲۴ ساعت در حافظه کش می‌شود.",
+        "responses": {
+          "200": {
+            "description": "فهرست کالکشن‌های فروش عمده، گروه‌بندی‌شده بر اساس بازه وزن.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Remas.API.Swagger.ApiSuccessResponse`1[System.Collections.Generic.List`1[Application.Features.Collection.Queries.CollectionWeightRangeGroupDto]]"
+                },
+                "example": {
+                  "Message": null,
+                  "Success": true,
+                  "Content": [
+                    {
+                      "Title": "40 تا 70 گرم",
+                      "Collections": [
+                        {
+                          "Id": 12,
+                          "Title": "انگشترهای سبک",
+                          "StartWeight": 55,
+                          "CustomMade": 10,
+                          "Count": 1,
+                          "ImageCover": "Collection/rings.jpg",
+                          "Images": ["Contents/ring.jpg"]
+                        }
+                      ]
+                    }
+                  ],
+                  "Meta": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v4/ContactUs": {
+      "get": {
+        "tags": ["ContactUs"],
+        "summary": "دریافت اطلاعات تماس با ما",
+        "description": "بدون ورودی و بدون توکن قابل فراخوانی است. نتیجه تا ۲۴ ساعت در حافظه کش می‌شود.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Remas.API.Swagger.ApiSuccessResponse`1[Domain.Entities.AboutUs.AboutUs]"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v4/Product/Menu": {
+      "get": {
+        "tags": ["Product"],
+        "summary": "لیست منو ها",
+        "description": "درخت منو را برمی‌گرداند. Items فرزندان همان گره است. کش دو ساعته است. مسیر 400 ندارد.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Remas.API.Swagger.ApiSuccessResponse`1[System.Collections.Generic.List`1[Application.Features.MenuCategories.Queries.GetMenuCategoriesDto]]"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v4/Rate": {
+      "get": {
+        "tags": ["Rate"],
+        "summary": "دریافت آخرین نرخ‌ها",
+        "description": "بدون ورودی و بدون توکن، همان داده‌های Product/GetLastPrice را برمی‌گرداند.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Remas.API.Swagger.ApiSuccessResponse`1[System.Collections.Generic.List`1[Application.Features.Rates.Queries.GetRatesWithTitlesPropCommands]]"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v4/Workshop": {
+      "get": {
+        "tags": ["Workshop"],
+        "summary": "فهرست برندها",
+        "description": "بدون توکن قابل فراخوانی است.\r\nPageNumber و PageSize اختیاری‌اند. اگر هر دو خالی باشند همه کارگاه‌ها برمی‌گردند.\r\nهر آیتم شناسه برند و عنوان فارسی آن را برمی‌گرداند.",
+        "parameters": [
+          {
+            "name": "PageNumber",
+            "in": "query",
+            "description": "اختیاری. شماره صفحه. اگر همراه PageSize خالی باشد همه کارگاه‌ها برمی‌گردند.",
+            "schema": {
+              "type": "integer",
+              "description": "اختیاری. شماره صفحه. اگر همراه PageSize خالی باشد همه کارگاه‌ها برمی‌گردند.",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "description": "اختیاری. تعداد در هر صفحه.",
+            "schema": {
+              "type": "integer",
+              "description": "اختیاری. تعداد در هر صفحه.",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Remas.API.Swagger.ApiSuccessResponse`1[System.Collections.Generic.List`1[Application.Features.Brands.Queries.GetBrandListItem]]"
+                },
+                "example": {
+                  "Message": null,
+                  "Success": true,
+                  "Content": [
+                    {
+                      "id": 3,
+                      "value": "طلای گالری",
+                      "EnglishValue": "TalaGallery"
+                    }
+                  ],
+                  "Meta": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Application.Features.Authentication.LoginWithOtpDto": {
+        "type": "object",
+        "properties": {
+          "isNewCustomer": {
+            "type": "boolean",
+            "description": "true یعنی در همین درخواست تأیید، مشتری جدید ساخته شده است. اگر مشتری از قبل وجود داشت، false است."
+          },
+          "token": {
+            "type": "string",
+            "description": "توکن JWT.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "نتیجه ورود با کد یکبارمصرف."
+      },
+      "Application.Features.Authentication.RequestOTPDto": {
+        "type": "object",
+        "properties": {
+          "isNewCustomer": {
+            "type": "boolean",
+            "description": "true یعنی مشتری با این شماره از قبل وجود نداشته است."
+          }
+        },
+        "additionalProperties": false,
+        "description": "نتیجه ارسال کد یکبارمصرف."
+      },
+      "Application.Features.Authentication.SendOtpCodeCommand": {
+        "required": ["mobileNumber"],
+        "type": "object",
+        "properties": {
+          "mobileNumber": {
+            "minLength": 1,
+            "pattern": "^(?:0|98|\\+98|\\+980|0098|098|00980)?(9\\d{9})$",
+            "type": "string",
+            "description": "اجباری. شماره موبایل ایران، مانند 09121234567. پیشوندهای 0، 98 و +98 پذیرفته می‌شوند. در صورت خالی یا نامعتبر بودن، قبل از اجرای اکشن خطای اعتبارسنجی 400 برمی‌گردد."
+          }
+        },
+        "additionalProperties": false
+      },
+      "Application.Features.Brands.Queries.GetBrandListItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "شناسه برند.",
+            "format": "int64"
+          },
+          "value": {
+            "type": "string",
+            "description": "عنوان فارسی برند.",
+            "nullable": true
+          },
+          "englishValue": {
+            "type": "string",
+            "description": "عنوان انگلیسی برند.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "یک برند برای فهرست انتخابی."
+      },
+      "Application.Features.Collection.Queries.CollectionGroupDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "شناسه کالکشن.",
+            "format": "int64"
+          },
+          "title": {
+            "type": "string",
+            "description": "عنوان کالکشن.",
+            "nullable": true
+          },
+          "startWeight": {
+            "type": "number",
+            "description": "شروع وزن",
+            "format": "float"
+          },
+          "customMade": {
+            "type": "number",
+            "description": "میانگین درصد اجرت محصولات کالکشن پس از کسر تخفیف.",
+            "format": "float"
+          },
+          "count": {
+            "type": "integer",
+            "description": "تعداد محصولات کالکشن.",
+            "format": "int32"
+          },
+          "imageCover": {
+            "type": "string",
+            "description": "مسیر تصویر کاور کالکشن.",
+            "nullable": true
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "مسیر تصاویر محصولات کالکشن.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "خلاصه یک کالکشن فروش عمده، بدون فهرست محصولات."
+      },
+      "Application.Features.Collection.Queries.CollectionWeightRangeGroupDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "عنوان بازه وزن، مثل ۴۰ تا ۷۰ گرم.",
+            "nullable": true
+          },
+          "collections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Application.Features.Collection.Queries.CollectionGroupDto"
+            },
+            "description": "کالکشن‌های این بازه. حداکثر ۴ مورد.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "یک بازه وزن و کالکشن‌های همان بازه."
+      },
+      "Application.Features.Customers.Queries.CheckCustomerCodeVM": {
+        "type": "object",
+        "properties": {
+          "mobileNumber": {
+            "type": "string",
+            "description": "اجباری در عمل ورود. شماره موبایلی که کد برای آن ارسال شده، مانند 09121234567.",
+            "nullable": true
+          },
+          "code": {
+            "type": "string",
+            "description": "اجباری در عمل ورود. کد یکبارمصرف پیامک‌شده. اگر نادرست یا منقضی باشد پاسخ 400 است.",
+            "nullable": true
+          },
+          "refCode": {
+            "type": "string",
+            "description": "اختیاری. کد دعوت معرف. خالی بودن آن مانع ورود نیست.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "ورود با کد یکبارمصرف."
+      },
+      "Application.Features.MenuCategories.Queries.GetMenuCategoriesDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "شناسه گره منو.",
+            "format": "int32"
+          },
+          "parentId": {
+            "type": "integer",
+            "description": "شناسه والد. برای ریشه خالی است.",
+            "format": "int32",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "description": "عنوان نمایشی منو.",
+            "nullable": true
+          },
+          "url": {
+            "type": "string",
+            "description": "پیوند منو.",
+            "nullable": true
+          },
+          "order": {
+            "type": "integer",
+            "description": "ترتیب نمایش. عدد کوچک‌تر جلوتر است.",
+            "format": "int32"
+          },
+          "imageUrl": {
+            "type": "string",
+            "description": "تصویر گره منو.",
+            "nullable": true
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Application.Features.MenuCategories.Queries.GetMenuCategoriesDto"
+            },
+            "description": "زیرمنوها با همین ساختار.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "یک گره منو. فرزندان در Items هستند."
+      },
+      "Application.Features.ProductBrands.Queries.GetAllProductBrand.GetProductBrandsDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "شناسه برند.",
+            "format": "int64"
+          },
+          "persianTitle": {
+            "type": "string",
+            "description": "نام فارسی برند.",
+            "nullable": true
+          },
+          "englishTitle": {
+            "type": "string",
+            "description": "نام انگلیسی برند.",
+            "nullable": true
+          },
+          "imageURl": {
+            "type": "string",
+            "description": "تصویر برند. نام فیلد در قرارداد ImageURl است.",
+            "nullable": true
+          },
+          "logo": {
+            "type": "string",
+            "description": "لوگوی برند.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "یک برند در فهرست عمومی."
+      },
+      "Application.Features.Rates.Queries.GetRatesWithTitlesPropCommands": {
+        "type": "object",
+        "properties": {
+          "faName": {
+            "type": "string",
+            "nullable": true
+          },
+          "enName": {
+            "type": "string",
+            "nullable": true
+          },
+          "value": {
+            "nullable": true
+          },
+          "isAscending": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Domain.Entities.AboutUs.AboutUs": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "mobileNumber": {
+            "maxLength": 20,
+            "type": "string",
+            "nullable": true
+          },
+          "officeNumber": {
+            "maxLength": 20,
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "maxLength": 30,
+            "type": "string",
+            "nullable": true
+          },
+          "workHours": {
+            "maxLength": 20,
+            "type": "string",
+            "nullable": true
+          },
+          "onlineWorkHours": {
+            "maxLength": 20,
+            "type": "string",
+            "nullable": true
+          },
+          "address": {
+            "maxLength": 200,
+            "type": "string",
+            "nullable": true
+          },
+          "socialMedia": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Domain.Entities.SocialModel.SocialMedia"
+            },
+            "nullable": true
+          },
+          "latitude": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "longitude": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Domain.Entities.SocialModel.SocialMedia": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "title": {
+            "maxLength": 150,
+            "type": "string",
+            "nullable": true
+          },
+          "link": {
+            "maxLength": 300,
+            "type": "string",
+            "nullable": true
+          },
+          "icon": {
+            "maxLength": 200,
+            "type": "string",
+            "nullable": true
+          },
+          "aboutUs_Id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "aboutUs": {
+            "$ref": "#/components/schemas/Domain.Entities.AboutUs.AboutUs"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Remas.API.Swagger.ApiFailureResponse": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "پیام خطا به فارسی، مطابق همان متنی که API برمی‌گرداند.",
+            "nullable": true
+          },
+          "success": {
+            "type": "boolean",
+            "description": "در پاسخ خطا false است."
+          },
+          "content": {
+            "description": "در پاسخ خطای BadResult معمولاً خالی است.",
+            "nullable": true
+          },
+          "meta": {
+            "description": "در پاسخ خطا خالی است.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "شکل واقعی پاسخ ناموفق متدهای BadResult.\r\nاین نوع فقط برای مستندات Swagger است و در اجرای API استفاده نمی‌شود."
+      },
+      "Remas.API.Swagger.ApiSuccessResponse`1[Application.Features.Authentication.LoginWithOtpDto]": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "پیام نتیجه. در برخی پاسخ‌های موفق خالی است.",
+            "nullable": true
+          },
+          "success": {
+            "type": "boolean",
+            "description": "true یعنی عملیات موفق بوده است."
+          },
+          "content": {
+            "$ref": "#/components/schemas/Application.Features.Authentication.LoginWithOtpDto"
+          },
+          "meta": {
+            "description": "فراداده تکمیلی، معمولاً صفحه‌بندی. در بیشتر پاسخ‌ها خالی است.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "شکل واقعی پاسخ موفق اکشن‌هایی که OkResult را برمی‌گردانند.\r\nاین نوع فقط برای مستندات Swagger است و در اجرای API استفاده نمی‌شود."
+      },
+      "Remas.API.Swagger.ApiSuccessResponse`1[Application.Features.Authentication.RequestOTPDto]": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "پیام نتیجه. در برخی پاسخ‌های موفق خالی است.",
+            "nullable": true
+          },
+          "success": {
+            "type": "boolean",
+            "description": "true یعنی عملیات موفق بوده است."
+          },
+          "content": {
+            "$ref": "#/components/schemas/Application.Features.Authentication.RequestOTPDto"
+          },
+          "meta": {
+            "description": "فراداده تکمیلی، معمولاً صفحه‌بندی. در بیشتر پاسخ‌ها خالی است.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "شکل واقعی پاسخ موفق اکشن‌هایی که OkResult را برمی‌گردانند.\r\nاین نوع فقط برای مستندات Swagger است و در اجرای API استفاده نمی‌شود."
+      },
+      "Remas.API.Swagger.ApiSuccessResponse`1[Domain.Entities.AboutUs.AboutUs]": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "پیام نتیجه. در برخی پاسخ‌های موفق خالی است.",
+            "nullable": true
+          },
+          "success": {
+            "type": "boolean",
+            "description": "true یعنی عملیات موفق بوده است."
+          },
+          "content": {
+            "$ref": "#/components/schemas/Domain.Entities.AboutUs.AboutUs"
+          },
+          "meta": {
+            "description": "فراداده تکمیلی، معمولاً صفحه‌بندی. در بیشتر پاسخ‌ها خالی است.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "شکل واقعی پاسخ موفق اکشن‌هایی که OkResult را برمی‌گردانند.\r\nاین نوع فقط برای مستندات Swagger است و در اجرای API استفاده نمی‌شود."
+      },
+      "Remas.API.Swagger.ApiSuccessResponse`1[System.Collections.Generic.List`1[Application.Features.Brands.Queries.GetBrandListItem]]": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "پیام نتیجه. در برخی پاسخ‌های موفق خالی است.",
+            "nullable": true
+          },
+          "success": {
+            "type": "boolean",
+            "description": "true یعنی عملیات موفق بوده است."
+          },
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Application.Features.Brands.Queries.GetBrandListItem"
+            },
+            "description": "داده اصلی پاسخ.",
+            "nullable": true
+          },
+          "meta": {
+            "description": "فراداده تکمیلی، معمولاً صفحه‌بندی. در بیشتر پاسخ‌ها خالی است.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "شکل واقعی پاسخ موفق اکشن‌هایی که OkResult را برمی‌گردانند.\r\nاین نوع فقط برای مستندات Swagger است و در اجرای API استفاده نمی‌شود."
+      },
+      "Remas.API.Swagger.ApiSuccessResponse`1[System.Collections.Generic.List`1[Application.Features.Collection.Queries.CollectionWeightRangeGroupDto]]": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "پیام نتیجه. در برخی پاسخ‌های موفق خالی است.",
+            "nullable": true
+          },
+          "success": {
+            "type": "boolean",
+            "description": "true یعنی عملیات موفق بوده است."
+          },
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Application.Features.Collection.Queries.CollectionWeightRangeGroupDto"
+            },
+            "description": "داده اصلی پاسخ.",
+            "nullable": true
+          },
+          "meta": {
+            "description": "فراداده تکمیلی، معمولاً صفحه‌بندی. در بیشتر پاسخ‌ها خالی است.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "شکل واقعی پاسخ موفق اکشن‌هایی که OkResult را برمی‌گردانند.\r\nاین نوع فقط برای مستندات Swagger است و در اجرای API استفاده نمی‌شود."
+      },
+      "Remas.API.Swagger.ApiSuccessResponse`1[System.Collections.Generic.List`1[Application.Features.MenuCategories.Queries.GetMenuCategoriesDto]]": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "پیام نتیجه. در برخی پاسخ‌های موفق خالی است.",
+            "nullable": true
+          },
+          "success": {
+            "type": "boolean",
+            "description": "true یعنی عملیات موفق بوده است."
+          },
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Application.Features.MenuCategories.Queries.GetMenuCategoriesDto"
+            },
+            "description": "داده اصلی پاسخ.",
+            "nullable": true
+          },
+          "meta": {
+            "description": "فراداده تکمیلی، معمولاً صفحه‌بندی. در بیشتر پاسخ‌ها خالی است.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "شکل واقعی پاسخ موفق اکشن‌هایی که OkResult را برمی‌گردانند.\r\nاین نوع فقط برای مستندات Swagger است و در اجرای API استفاده نمی‌شود."
+      },
+      "Remas.API.Swagger.ApiSuccessResponse`1[System.Collections.Generic.List`1[Application.Features.ProductBrands.Queries.GetAllProductBrand.GetProductBrandsDto]]": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "پیام نتیجه. در برخی پاسخ‌های موفق خالی است.",
+            "nullable": true
+          },
+          "success": {
+            "type": "boolean",
+            "description": "true یعنی عملیات موفق بوده است."
+          },
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Application.Features.ProductBrands.Queries.GetAllProductBrand.GetProductBrandsDto"
+            },
+            "description": "داده اصلی پاسخ.",
+            "nullable": true
+          },
+          "meta": {
+            "description": "فراداده تکمیلی، معمولاً صفحه‌بندی. در بیشتر پاسخ‌ها خالی است.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "شکل واقعی پاسخ موفق اکشن‌هایی که OkResult را برمی‌گردانند.\r\nاین نوع فقط برای مستندات Swagger است و در اجرای API استفاده نمی‌شود."
+      },
+      "Remas.API.Swagger.ApiSuccessResponse`1[System.Collections.Generic.List`1[Application.Features.Rates.Queries.GetRatesWithTitlesPropCommands]]": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "پیام نتیجه. در برخی پاسخ‌های موفق خالی است.",
+            "nullable": true
+          },
+          "success": {
+            "type": "boolean",
+            "description": "true یعنی عملیات موفق بوده است."
+          },
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Application.Features.Rates.Queries.GetRatesWithTitlesPropCommands"
+            },
+            "description": "داده اصلی پاسخ.",
+            "nullable": true
+          },
+          "meta": {
+            "description": "فراداده تکمیلی، معمولاً صفحه‌بندی. در بیشتر پاسخ‌ها خالی است.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "شکل واقعی پاسخ موفق اکشن‌هایی که OkResult را برمی‌گردانند.\r\nاین نوع فقط برای مستندات Swagger است و در اجرای API استفاده نمی‌شود."
+      },
+      "Remas.API.Swagger.ApiSuccessResponse`1[System.Int64]": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "پیام نتیجه. در برخی پاسخ‌های موفق خالی است.",
+            "nullable": true
+          },
+          "success": {
+            "type": "boolean",
+            "description": "true یعنی عملیات موفق بوده است."
+          },
+          "content": {
+            "type": "integer",
+            "description": "داده اصلی پاسخ.",
+            "format": "int64",
+            "nullable": true
+          },
+          "meta": {
+            "description": "فراداده تکمیلی، معمولاً صفحه‌بندی. در بیشتر پاسخ‌ها خالی است.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "شکل واقعی پاسخ موفق اکشن‌هایی که OkResult را برمی‌گردانند.\r\nاین نوع فقط برای مستندات Swagger است و در اجرای API استفاده نمی‌شود."
+      },
+      "Remas.API.Swagger.ApiSuccessResponse`1[System.Object]": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "پیام نتیجه. در برخی پاسخ‌های موفق خالی است.",
+            "nullable": true
+          },
+          "success": {
+            "type": "boolean",
+            "description": "true یعنی عملیات موفق بوده است."
+          },
+          "content": {
+            "description": "داده اصلی پاسخ.",
+            "nullable": true
+          },
+          "meta": {
+            "description": "فراداده تکمیلی، معمولاً صفحه‌بندی. در بیشتر پاسخ‌ها خالی است.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "شکل واقعی پاسخ موفق اکشن‌هایی که OkResult را برمی‌گردانند.\r\nاین نوع فقط برای مستندات Swagger است و در اجرای API استفاده نمی‌شود."
+      }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "type": "http",
+        "description": "Enter 'JWT' Authorization header",
+        "scheme": "Bearer"
+      }
+    }
+  },
+  "security": [
+    {
+      "Bearer": []
+    }
+  ]
+}

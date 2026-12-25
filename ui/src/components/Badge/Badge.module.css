@@ -1,0 +1,39 @@
+@layer ui {
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding-inline: 6px;
+    border-radius: var(--rm-radius-round);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: var(--rm-label-weight);
+    line-height: 1;
+    color: var(--Text-On-Color);
+  }
+
+  .dot {
+    min-width: 8px;
+    width: 8px;
+    height: 8px;
+    padding-inline: 0;
+  }
+
+  .primary {
+    background-color: var(--Surface-Containers-Primary);
+  }
+
+  .secondary {
+    background-color: var(--Surface-Containers-Secondary);
+  }
+
+  .success {
+    background-color: var(--Icon-Success);
+  }
+
+  .error {
+    background-color: var(--Icon-Error);
+  }
+}

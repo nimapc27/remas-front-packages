@@ -1,0 +1,88 @@
+@layer ui {
+  .root {
+    display: grid;
+    gap: 6px;
+    font-family: inherit;
+  }
+
+  .fullWidth {
+    width: 100%;
+  }
+
+  .label {
+    font-size: var(--rm-label-m-size);
+    line-height: var(--rm-label-m-line);
+    font-weight: var(--rm-label-weight);
+    color: var(--Text-Strong);
+  }
+
+  .control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-inline: 12px;
+    border-radius: var(--rm-radius-angle);
+    border: 1px solid var(--Border-Divider-Normal);
+    background-color: var(--Surface-Background-BG-1);
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .control:focus-within {
+    border-color: var(--Border-Divider-CTA);
+  }
+
+  .sm {
+    height: 36px;
+  }
+
+  .md {
+    height: 44px;
+  }
+
+  .lg {
+    height: 52px;
+  }
+
+  .invalid {
+    border-color: var(--Icon-Error);
+  }
+
+  .disabled {
+    background-color: var(--Surface-Containers-Deactive);
+    border-color: var(--Border-Divider-Soft);
+  }
+
+  .input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: none;
+    background: transparent;
+    color: var(--Text-Normal);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 22px;
+    outline: none;
+  }
+
+  .input::placeholder {
+    color: var(--Icon-Soft);
+  }
+
+  .input:disabled {
+    color: var(--Text-Disable);
+    cursor: not-allowed;
+  }
+
+  .helper {
+    font-size: var(--rm-label-s-size);
+    line-height: var(--rm-label-s-line);
+    color: var(--Icon-Soft);
+  }
+
+  .errorText {
+    color: var(--Icon-Error);
+  }
+}

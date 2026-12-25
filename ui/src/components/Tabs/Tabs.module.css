@@ -1,0 +1,69 @@
+@layer ui {
+  .list {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    border-bottom: 1px solid var(--Border-Divider-Soft);
+    font-family: inherit;
+  }
+
+  .pills {
+    border-bottom: none;
+    gap: 8px;
+  }
+
+  .tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 44px;
+    padding-inline: 16px;
+    border: none;
+    background: transparent;
+    color: var(--Icon-Soft);
+    font-family: inherit;
+    font-size: var(--rm-label-m-size);
+    line-height: var(--rm-label-m-line);
+    font-weight: var(--rm-label-weight);
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .tab:focus-visible {
+    outline: 2px solid var(--Border-Divider-CTA);
+    outline-offset: -2px;
+  }
+
+  .tab:disabled {
+    color: var(--Text-Disable);
+    cursor: not-allowed;
+  }
+
+  .underlineActive {
+    color: var(--Text-CTA-P);
+  }
+
+  .underlineActive::after {
+    content: "";
+    position: absolute;
+    inset-block-end: -1px;
+    inset-inline: 0;
+    height: 2px;
+    background-color: var(--Surface-Containers-Primary);
+  }
+
+  .pill {
+    height: 36px;
+    border-radius: var(--rm-radius-round);
+  }
+
+  .pillActive {
+    background-color: var(--Surface-Containers-Primary-Light);
+    color: var(--Text-CTA-P);
+  }
+}

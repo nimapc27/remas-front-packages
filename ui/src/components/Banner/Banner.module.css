@@ -1,0 +1,25 @@
+@layer ui {
+  .banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px;
+    border-radius: 16px;
+    background-color: var(--Surface-Containers-Primary);
+    color: var(--Text-On-Color);
+    font-family: inherit;
+  }
+
+  .secondary {
+    background-color: var(--Surface-Containers-Secondary-Light);
+    color: var(--Text-Strong);
+    border: 1px solid var(--Surface-Containers-Secondary);
+  }
+
+  .light {
+    background-color: var(--Surface-Containers-Primary-Light);
+    color: var(--Text-Strong);
+    border: 1px solid var(--Border-Divider-CTA);
+  }
+}

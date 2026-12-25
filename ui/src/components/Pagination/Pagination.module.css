@@ -1,0 +1,79 @@
+@layer ui {
+  .nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--rm-space-2);
+    font-family: inherit;
+  }
+
+  .pageBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding-inline: 8px;
+    border-radius: var(--rm-radius-round);
+    border: none;
+    background-color: transparent;
+    color: var(--Text-Normal);
+    text-decoration: none;
+    font-family: inherit;
+    font-size: var(--rm-label-l-size);
+    line-height: var(--rm-label-l-line);
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .pageBtn:hover {
+    background-color: var(--Surface-Containers-Hover);
+  }
+
+  .active,
+  .active:hover {
+    background-color: var(--Base-Primary-Primary-6);
+    color: var(--Base-Primary-Primary-1);
+    font-weight: var(--rm-label-weight);
+  }
+
+  .ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 40px;
+    color: var(--Text-Normal);
+    font-size: var(--rm-label-l-size);
+    letter-spacing: 2px;
+    user-select: none;
+  }
+
+  .arrowBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: var(--rm-radius-round);
+    border: 1px solid var(--Border-Divider-Normal);
+    background-color: var(--Surface-Background-BG-1);
+    color: var(--Icon-Soft);
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .arrowBtn:hover {
+    background-color: var(--Surface-Containers-Hover);
+    border-color: var(--Border-Divider-Strong);
+    color: var(--Icon-Strong);
+  }
+}

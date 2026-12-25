@@ -1,0 +1,61 @@
+# @remas/ui
+
+پکیج دیزاین سیستم ریماس گالری — مبتنی بر CSS Modules، `class-variance-authority` (`cva`)، `clsx`، متغیرهای کامل فیگما (`--Base-*`, `--Surface-*`, `--Text-*`, `--Icon-*`, `--Border-Divider-*`) و `@layer ui`.
+
+- **نسخه دیزاین سیستم فیگما:** `1.1.1` (`2026-12-24T10:36:27.877Z`)
+
+## ۱. راه‌اندازی
+
+پکیج در `packages/ui` به‌عنوان Bun workspace تعریف شده و در اپ Next.js با `"@remas/ui": "workspace:*"` متصل است.
+
+فایل توکن‌ها را یک بار در `src/app/layout.tsx` ایمپورت کنید:
+
+```tsx
+import "@remas/ui/tokens.css";
+```
+
+تمامی ۹۱ توکن رنگی `Collection 1` فایل دیزاین سیستم فیگما دقیقاً با نام Dev Mode فیگما در `tokens.css` تعریف شده‌اند (مانند `--Base-Primary-Primary-2`، `--Base-System-Warning`، `--Surface-Background-BG-1`، `--Text-Strong`، `--Icon-Normal` و `--Border-Divider-Soft`) و هیچ alias قدیمی `--rm-*` برای رنگ‌ها استفاده نمی‌شود.
+
+## ۲. نحوه ایمپورت (Tree-shaking)
+
+پکیج با `"sideEffects": ["*.css"]` و `optimizePackageImports: ["@remas/ui"]` در Next.js پیکربندی شده تا ایمپورت فقط کامپوننت مورد نظر را در باندل قرار دهد:
+
+```tsx
+// ایمپورت از barrel (tree-shaken)
+import { Accordion, Button } from "@remas/ui";
+
+// یا ایمپورت مستقیم از subpath (حداکثری‌ترین ایزولاسیون)
+import { Accordion } from "@remas/ui/Accordion";
+import { Button, ButtonLoading } from "@remas/ui/Button";
+```
+
+## ۳. لایه استایل (`@layer ui`)
+
+تمامی استایل‌های `tokens.css` و CSS Moduleها داخل `@layer ui` قرار دارند تا بدون `!important` و درگیری specificity، با کلاس‌های اپ یا Tailwind قابل override باشند.
+
+اگر ترتیب لایه‌ها را در CSS سراسری کنترل می‌کنید:
+
+```css
+@layer ui, utilities;
+```
+
+## ۴. اسکریپت‌ها
+
+از ریشه پروژه:
+
+```bash
+bun run ds:storybook   # اجرای Storybook روی پورت 6006 (همراه استوری‌های @remas/form و نوار متادیتای نسخه/کامیت)
+bun run ds:test        # اجرای تست‌های Vitest
+```
+
+یا مستقیماً روی پکیج:
+
+```bash
+bun --filter @remas/ui type-check
+bun --filter @remas/ui storybook:build
+bun --filter @remas/ui test:watch
+```
+
+## ۵. لیست کامپوننت‌ها
+
+فهرست کامل ۳۵ صفحه فیگما و وضعیت پیاده‌سازی در [COMPONENTS.md](./COMPONENTS.md) نگهداری می‌شود.

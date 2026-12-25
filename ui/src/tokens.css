@@ -1,0 +1,143 @@
+@layer ui {
+  /* Figma Remas Design System tokens (Collection 1 - full Figma Dev Mode names + --rm-* aliases) */
+  :root {
+    /* Base / Grays */
+    --Base-Grays-Gray-1: #1a1a1a;
+    --Base-Grays-Gray-2: #212121;
+    --Base-Grays-Gray-3: #2f2f2f;
+    --Base-Grays-Gray-4: #333333;
+    --Base-Grays-Gray-5: #454547;
+    --Base-Grays-Gray-6: #757575;
+    --Base-Grays-Gray-7: #8a8b8c;
+    --Base-Grays-Gray-8: #c2c2c2;
+    --Base-Grays-Gray-9: #d0d1d1;
+    --Base-Grays-Gray-10: #dadada;
+    --Base-Grays-Gray-11: #e3e3e3;
+    --Base-Grays-Gray-12: #f9f9f9;
+    --Base-Grays-Gray-13: #ffffff;
+    --Base-Grays-Black-4: #1617190a;
+    --Base-Grays-Black-50: #00000080;
+
+    /* Base / Primary */
+    --Base-Primary-Primary-1: #0b5844;
+    --Base-Primary-Primary-2: #002511;
+    --Base-Primary-Primary-3: #246957;
+    --Base-Primary-Primary-4: #548a7c;
+    --Base-Primary-Primary-5: #b6cdc7;
+    --Base-Primary-Primary-6: #e7eeec;
+    --Base-Primary-Primary-7: #f5f8f8;
+
+    /* Base / Secondary */
+    --Base-Secondary-Secondary-1: #c18e3b;
+    --Base-Secondary-Secondary-2: #754200;
+    --Base-Secondary-Secondary-3: #dfb166;
+    --Base-Secondary-Secondary-4: #e9cb99;
+    --Base-Secondary-Secondary-5: #f8eedd;
+    --Base-Secondary-Secondary-6: #fbf6ee;
+
+    /* Base / System */
+    --Base-System-Error: #c62828;
+    --Base-System-Error-L: #f9e9e9;
+    --Base-System-Info: #0288d1;
+    --Base-System-Info-L: #e6f3fa;
+    --Base-System-Success: #2e7d32;
+    --Base-System-Success-L: #eaf2ea;
+    --Base-System-Warning: #efa124;
+    --Base-System-Warning-L: #fff7ea;
+
+    /* Base / Loyalty */
+    --Base-Loyalty-bronze-bronze-1: #f0e1d9;
+    --Base-Loyalty-bronze-bronze-2: #bb7755;
+    --Base-Loyalty-bronze-bronze-3: #b46842;
+    --Base-Loyalty-bronze-bronze-4: #340000;
+    --Base-Loyalty-bronze-bronze-5: #1b0000;
+    --Base-Loyalty-Gold-Gold-1: #f4ebdb;
+    --Base-Loyalty-Gold-Gold-2: #cda35c;
+    --Base-Loyalty-Gold-Gold-3: #c7994a;
+    --Base-Loyalty-Gold-Gold-4: #2e0000;
+    --Base-Loyalty-Gold-Gold-5: #140000;
+    --Base-Loyalty-Silver-Light-Red: #000d0f;
+    --Base-Loyalty-Silver-Silver-1: #e8eced;
+    --Base-Loyalty-Silver-Silver-2: #b3c0c2;
+    --Base-Loyalty-Silver-Silver-3: #4d5a5c;
+    --Base-Loyalty-Silver-Silver-4: #111821;
+
+    /* Semantic Surface */
+    --Surface-Background-BG-1: var(--Base-Grays-Gray-13);
+    --Surface-Background-BG-2: var(--Base-Grays-Gray-12);
+    --Surface-Background-BG-3: var(--Base-Grays-Gray-11);
+    --Surface-Background-BG-Dialog: var(--Base-Grays-Black-50);
+    --Surface-Background-BG-P: var(--Base-Primary-Primary-7);
+    --Surface-Containers-Balck: var(--Base-Grays-Gray-1);
+    --Surface-Containers-Deactive: var(--Base-Grays-Gray-12);
+    --Surface-Containers-Hover: var(--Base-Grays-Black-4);
+    --Surface-Containers-Primary: var(--Base-Primary-Primary-1);
+    --Surface-Containers-Primary-Light: var(--Base-Primary-Primary-7);
+    --Surface-Containers-Secondary: var(--Base-Secondary-Secondary-1);
+    --Surface-Containers-Secondary-Light: var(--Base-Secondary-Secondary-6);
+    --Surface-Containers-Tertiary: var(--Base-Grays-Gray-11);
+    --Surface-Containers-White: var(--Base-Grays-Gray-13);
+
+    /* Semantic Text */
+    --Text-Strong: var(--Base-Grays-Gray-1);
+    --Text-Normal: var(--Base-Grays-Gray-3);
+    --Text-Soft: var(--Base-Grays-Gray-6);
+    --Text-Weak: var(--Base-Grays-Gray-8);
+    --Text-Disable: var(--Base-Grays-Gray-10);
+    --Text-On-Color: var(--Base-Grays-Gray-13);
+    --Text-CTA-P: var(--Base-Primary-Primary-3);
+    --Text-CTA-S: var(--Base-Secondary-Secondary-2);
+    --Text-Success: var(--Base-System-Success);
+    --Text-Error: var(--Base-System-Error);
+
+    /* Semantic Icon */
+    --Icon-Strong: var(--Base-Grays-Gray-1);
+    --Icon-Normal: var(--Base-Grays-Gray-3);
+    --Icon-Soft: var(--Base-Grays-Gray-6);
+    --Icon-Weak: var(--Base-Grays-Gray-8);
+    --Icon-Disable: var(--Base-Grays-Gray-10);
+    --Icon-On-Color: var(--Base-Grays-Gray-13);
+    --Icon-CTA: var(--Base-Primary-Primary-3);
+    --Icon-CTA-S: var(--Base-Secondary-Secondary-2);
+    --Icon-Success: var(--Base-System-Success);
+    --Icon-Error: var(--Base-System-Error);
+
+    /* Semantic Border / Divider */
+    --Border-Divider-Strong: var(--Base-Grays-Gray-4);
+    --Border-Divider-Normal: var(--Base-Grays-Gray-10);
+    --Border-Divider-Soft: var(--Base-Grays-Gray-11);
+    --Border-Divider-CTA: var(--Base-Primary-Primary-4);
+    --Border-Divider-Success: var(--Base-System-Success);
+    --Border-Divider-Error: var(--Base-System-Error);
+
+    /* Typography - Kalameh Labels */
+    --rm-label-l-size: 16px;
+    --rm-label-l-line: 24px;
+    --rm-label-m-size: 14px;
+    --rm-label-m-line: 22px;
+    --rm-label-s-size: 12px;
+    --rm-label-s-line: 18px;
+    --rm-label-weight: 600;
+
+    /* Radius */
+    --rm-radius-angle: 8px;
+    --rm-radius-round: 9999px;
+
+    /* Spacing scale (MUI-style base unit: 8px) */
+    --rm-spacing: 8px;
+    --rm-space-1: calc(var(--rm-spacing) * 0.5);
+    --rm-space-2: calc(var(--rm-spacing) * 1);
+    --rm-space-3: calc(var(--rm-spacing) * 1.5);
+    --rm-space-4: calc(var(--rm-spacing) * 2);
+    --rm-space-5: calc(var(--rm-spacing) * 2.5);
+    --rm-space-6: calc(var(--rm-spacing) * 3);
+    --rm-space-8: calc(var(--rm-spacing) * 4);
+    --rm-space-10: calc(var(--rm-spacing) * 5);
+    --rm-space-12: calc(var(--rm-spacing) * 6);
+    --rm-space-16: calc(var(--rm-spacing) * 8);
+    --rm-space-18: calc(var(--rm-spacing) * 9);
+    --rm-space-20: calc(var(--rm-spacing) * 10);
+    --rm-space-24: calc(var(--rm-spacing) * 12);
+    --rm-space-32: calc(var(--rm-spacing) * 16);
+  }
+}

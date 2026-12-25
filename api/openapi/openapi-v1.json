@@ -1,0 +1,3912 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "Remas gallery",
+    "description": "Description for the example Web API",
+    "version": "1.0"
+  },
+  "paths": {
+    "/v1/Account/Login": {
+      "post": {
+        "tags": ["Account"],
+        "summary": "ورود با شماره موبایل و رمز عبور",
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.ProductBrands.Queries.GetAllProductBrand.CustomerLogin"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.ProductBrands.Queries.GetAllProductBrand.CustomerLogin"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.ProductBrands.Queries.GetAllProductBrand.CustomerLogin"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.ProductBrands.Queries.GetAllProductBrand.CustomerLogin"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Account/CreateCustomerOrForgetPassWord": {
+      "post": {
+        "tags": ["Account"],
+        "summary": "ارسال کد تائیدیه",
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Authentication.SendOtpCodeCommand"
+              },
+              "example": {
+                "MobileNumber": "09121234567"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Authentication.SendOtpCodeCommand"
+              },
+              "example": {
+                "MobileNumber": "09121234567"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Authentication.SendOtpCodeCommand"
+              },
+              "example": {
+                "MobileNumber": "09121234567"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Authentication.SendOtpCodeCommand"
+              },
+              "example": {
+                "MobileNumber": "09121234567"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Account/CheckCustomerCode": {
+      "post": {
+        "tags": ["Account"],
+        "summary": "چک کردن کد تائیدیه",
+        "description": "کد را با شماره تطبیق می‌دهد. اگر مشتری وجود نداشته باشد، پس از تأیید کد ساخته می‌شود. Content فقط IsNewCustomer را برمی‌گرداند و توکن صادر نمی‌شود.",
+        "parameters": [
+          {
+            "name": "MobileNumber",
+            "in": "query",
+            "description": "اجباری در عمل ورود. شماره موبایلی که کد برای آن ارسال شده، مانند 09121234567.",
+            "schema": {
+              "type": "string",
+              "description": "اجباری در عمل ورود. شماره موبایلی که کد برای آن ارسال شده، مانند 09121234567."
+            }
+          },
+          {
+            "name": "Code",
+            "in": "query",
+            "description": "اجباری در عمل ورود. کد یکبارمصرف پیامک‌شده. اگر نادرست یا منقضی باشد پاسخ 400 است.",
+            "schema": {
+              "type": "string",
+              "description": "اجباری در عمل ورود. کد یکبارمصرف پیامک‌شده. اگر نادرست یا منقضی باشد پاسخ 400 است."
+            }
+          },
+          {
+            "name": "RefCode",
+            "in": "query",
+            "description": "اختیاری. کد دعوت معرف. خالی بودن آن مانع ورود نیست.",
+            "schema": {
+              "type": "string",
+              "description": "اختیاری. کد دعوت معرف. خالی بودن آن مانع ورود نیست."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "کد معتبر است.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Remas.API.Swagger.ApiSuccessResponse`1[Application.Features.Authentication.VerifyOtpDto]"
+                },
+                "example": {
+                  "Message": "عملیات با موفقیت انجام شد",
+                  "Success": true,
+                  "Content": {
+                    "IsNewCustomer": true
+                  },
+                  "Meta": null
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Remas.API.Swagger.ApiSuccessResponse`1[Application.Features.Authentication.VerifyOtpDto]"
+                },
+                "example": {
+                  "Message": "عملیات با موفقیت انجام شد",
+                  "Success": true,
+                  "Content": {
+                    "IsNewCustomer": true
+                  },
+                  "Meta": null
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Remas.API.Swagger.ApiSuccessResponse`1[Application.Features.Authentication.VerifyOtpDto]"
+                },
+                "example": {
+                  "Message": "عملیات با موفقیت انجام شد",
+                  "Success": true,
+                  "Content": {
+                    "IsNewCustomer": true
+                  },
+                  "Meta": null
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "کد نادرست است یا مشتری ساخته نشد.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Remas.API.Swagger.ApiFailureResponse"
+                },
+                "example": {
+                  "Message": "شهر انتخاب شده معتبر نیست.",
+                  "Success": false,
+                  "Content": null,
+                  "Meta": null
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Remas.API.Swagger.ApiFailureResponse"
+                },
+                "example": {
+                  "Message": "شهر انتخاب شده معتبر نیست.",
+                  "Success": false,
+                  "Content": null,
+                  "Meta": null
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Remas.API.Swagger.ApiFailureResponse"
+                },
+                "example": {
+                  "Message": "شهر انتخاب شده معتبر نیست.",
+                  "Success": false,
+                  "Content": null,
+                  "Meta": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/Account/UpdateForgotPassWord": {
+      "post": {
+        "tags": ["Account"],
+        "summary": "ذخیره پسورد فراموشی رمز عبور",
+        "parameters": [
+          {
+            "name": "Password",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "CustomerId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Account/GetCities_Provinces": {
+      "get": {
+        "tags": ["Account"],
+        "summary": "برگرداندن شهر-استان برای دراپ داون",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Account/FakeLogin": {
+      "post": {
+        "tags": ["Account"],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.ProductBrands.Queries.GetAllProductBrand.FakeCustomerLogin"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.ProductBrands.Queries.GetAllProductBrand.FakeCustomerLogin"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.ProductBrands.Queries.GetAllProductBrand.FakeCustomerLogin"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.ProductBrands.Queries.GetAllProductBrand.FakeCustomerLogin"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/BaleBot/Text": {
+      "post": {
+        "tags": ["BaleBot"],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.BaleBot.Command.SendTextCommand"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.BaleBot.Command.SendTextCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.BaleBot.Command.SendTextCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.BaleBot.Command.SendTextCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/BaleBot/Photo": {
+      "post": {
+        "tags": ["BaleBot"],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.BaleBot.Command.SendPhotoCommand"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.BaleBot.Command.SendPhotoCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.BaleBot.Command.SendPhotoCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.BaleBot.Command.SendPhotoCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/BaleBot/Text/{mobileNumber}": {
+      "post": {
+        "tags": ["BaleBot"],
+        "parameters": [
+          {
+            "name": "mobileNumber",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.BaleBot.Command.SendTextCommand"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.BaleBot.Command.SendTextCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.BaleBot.Command.SendTextCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.BaleBot.Command.SendTextCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/BaleBot/Photo/{mobileNumber}": {
+      "post": {
+        "tags": ["BaleBot"],
+        "parameters": [
+          {
+            "name": "mobileNumber",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.BaleBot.Command.SendPhotoCommand"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.BaleBot.Command.SendPhotoCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.BaleBot.Command.SendPhotoCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.BaleBot.Command.SendPhotoCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Cart/BasketStatus": {
+      "get": {
+        "tags": ["Cart"],
+        "summary": "آیا فاکتور باز برای این کاربر وجود دارد+وضعیت فاکتور",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Cart/GetForwardType_IDForOpenCart": {
+      "get": {
+        "tags": ["Cart"],
+        "summary": "برگرداندن نوع ارسال در سبد خرید باز",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Cart/GetInformationOpenCart": {
+      "get": {
+        "tags": ["Cart"],
+        "summary": "برگرداندن اطلاعات شخصی مشتری",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Cart/GetAllForwardType": {
+      "get": {
+        "tags": ["Cart"],
+        "summary": "برگرداندن نوع ارسال",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Cart/AddToShoppingCart": {
+      "post": {
+        "tags": ["Cart"],
+        "summary": "اضافه کردن به سبد خرید",
+        "parameters": [
+          {
+            "name": "SubProductIds",
+            "in": "query",
+            "description": "شناسه ریزمحصولات",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "format": "int64"
+              },
+              "description": "شناسه ریزمحصولات"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Cart/ShoppingConfirm": {
+      "post": {
+        "tags": ["Cart"],
+        "summary": "تائید سبد خرید",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Cart/ForwardConfirm": {
+      "post": {
+        "tags": ["Cart"],
+        "summary": "تائید روش ارسال",
+        "parameters": [
+          {
+            "name": "ForwardType_ID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Address_ID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "DaySchedule",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "TimeRanges",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Cart/InformationConfirm": {
+      "post": {
+        "tags": ["Cart"],
+        "summary": "تائید اطلاعات شخص",
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Cart.Commands.CreateCart.UpdateInformationConfirmDto"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Cart.Commands.CreateCart.UpdateInformationConfirmDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Cart.Commands.CreateCart.UpdateInformationConfirmDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Cart.Commands.CreateCart.UpdateInformationConfirmDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Cart/GetOrderDetail": {
+      "post": {
+        "tags": ["Cart"],
+        "summary": "برگرداندن سفارش",
+        "parameters": [
+          {
+            "name": "Order_id",
+            "in": "query",
+            "description": "شناسه سفارش",
+            "schema": {
+              "type": "integer",
+              "description": "شناسه سفارش",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Cart/GetSubproductForPayment": {
+      "post": {
+        "tags": ["Cart"],
+        "summary": "برگرداندن لیست محصولات به همراه قیمت جدید برای پرداخت",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Cart/GetPurchaseConditions": {
+      "get": {
+        "tags": ["Cart"],
+        "summary": "برگرداندن اطلاعات شرایط خرید",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Cart/DeleteNotFinishedCart": {
+      "delete": {
+        "tags": ["Cart"],
+        "summary": "پاک کردن کارت بوسیله شماره موبایل",
+        "parameters": [
+          {
+            "name": "MobileNumber",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Cart/UpdateToPendingAdminApproval": {
+      "put": {
+        "tags": ["Cart"],
+        "summary": "تغییر وضعیت به منتظر تائید ادمین",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Cart/AdvanceRatio": {
+      "get": {
+        "tags": ["Cart"],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Cart/ValidateUserAccess": {
+      "get": {
+        "tags": ["Cart"],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Customer/PreviousPurchases": {
+      "post": {
+        "tags": ["Customer"],
+        "summary": "لیست خرید های هر مشتری",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Customer/CustomerProfile": {
+      "post": {
+        "tags": ["Customer"],
+        "summary": "مشخصات مشتری",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Customer/CustomerComment": {
+      "post": {
+        "tags": ["Customer"],
+        "summary": "نظرات مشتری",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Customer/FavouriteProducts": {
+      "get": {
+        "tags": ["Customer"],
+        "summary": "لیست محصولات مورد علاقه مشتری",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Customer/Addresses": {
+      "get": {
+        "tags": ["Customer"],
+        "summary": "لیست آدرس های مشتری",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Customer/CreateAddressByCustomerId": {
+      "post": {
+        "tags": ["Customer"],
+        "summary": "ذخیره آدرس مشتری",
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Addresses.Commands.CreateAddresses.CreateAddressesDto"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Addresses.Commands.CreateAddresses.CreateAddressesDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Addresses.Commands.CreateAddresses.CreateAddressesDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Addresses.Commands.CreateAddresses.CreateAddressesDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Customer/DeleteAddressById": {
+      "delete": {
+        "tags": ["Customer"],
+        "summary": "حذف آدرس مشتری",
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Addresses.Commands.DeleteAddresses.DeleteAddressesCommands"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Addresses.Commands.DeleteAddresses.DeleteAddressesCommands"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Addresses.Commands.DeleteAddresses.DeleteAddressesCommands"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Addresses.Commands.DeleteAddresses.DeleteAddressesCommands"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Customer/SetDefaultAddress": {
+      "post": {
+        "tags": ["Customer"],
+        "summary": "تنظیم آدرس به عنوان آدرس اصلی",
+        "requestBody": {
+          "description": "",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Addresses.Commands.UpdateAddresses.SetAddressIsMasterCommand"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Addresses.Commands.UpdateAddresses.SetAddressIsMasterCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Addresses.Commands.UpdateAddresses.SetAddressIsMasterCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Addresses.Commands.UpdateAddresses.SetAddressIsMasterCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Customer/UpdateCustomerInfo": {
+      "post": {
+        "tags": ["Customer"],
+        "summary": "ویرایش اطلاعات مشتری",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "required": ["MobileNumber"],
+                "type": "object",
+                "properties": {
+                  "Sex_ID": {
+                    "type": "integer",
+                    "description": "شناسه جنسیت",
+                    "format": "int32"
+                  },
+                  "City_ID": {
+                    "type": "integer",
+                    "description": "شناسه شهر",
+                    "format": "int32"
+                  },
+                  "FirstName": {
+                    "maxLength": 50,
+                    "type": "string",
+                    "description": "نام"
+                  },
+                  "LastName": {
+                    "maxLength": 50,
+                    "type": "string",
+                    "description": "نام خانوادگی"
+                  },
+                  "Birthday": {
+                    "type": "string",
+                    "description": "تاریخ تولد"
+                  },
+                  "SocialID": {
+                    "type": "string",
+                    "description": "شناسه شبکه اجتماعی"
+                  },
+                  "ProfileImageFile": {
+                    "type": "string",
+                    "description": "تصویر",
+                    "format": "binary"
+                  },
+                  "NationalCode": {
+                    "pattern": "^(?!.*[۰-۹])\\d{10}$",
+                    "type": "string",
+                    "description": "کدملی"
+                  },
+                  "MobileNumber": {
+                    "maxLength": 20,
+                    "pattern": "^(?:0|98|\\+98|\\+980|0098|098|00980)?(9\\d{9})$",
+                    "type": "string",
+                    "description": "شماره موبایل"
+                  },
+                  "Iban": {
+                    "maxLength": 26,
+                    "type": "string"
+                  },
+                  "Email": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": "اس ام اس ارسال نشد",
+              "encoding": {
+                "Sex_ID": {
+                  "style": "form"
+                },
+                "City_ID": {
+                  "style": "form"
+                },
+                "FirstName": {
+                  "style": "form"
+                },
+                "LastName": {
+                  "style": "form"
+                },
+                "Birthday": {
+                  "style": "form"
+                },
+                "SocialID": {
+                  "style": "form"
+                },
+                "ProfileImageFile": {
+                  "style": "form"
+                },
+                "NationalCode": {
+                  "style": "form"
+                },
+                "MobileNumber": {
+                  "style": "form"
+                },
+                "Iban": {
+                  "style": "form"
+                },
+                "Email": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Customer/UpdateAddressInfo": {
+      "post": {
+        "tags": ["Customer"],
+        "summary": "ویرایش آدرس مشتری",
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Addresses.Commands.UpdateAddresses.UpdateAddressesCommands"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Addresses.Commands.UpdateAddresses.UpdateAddressesCommands"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Addresses.Commands.UpdateAddresses.UpdateAddressesCommands"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Addresses.Commands.UpdateAddresses.UpdateAddressesCommands"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Customer/CreateFavouriteProducts": {
+      "post": {
+        "tags": ["Customer"],
+        "summary": "ذخیره محصولات مورد علاقه مشتری",
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.FavouriteProducts.Commands.CreateFavouriteProducts.CreateFavouriteProductsDto"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.FavouriteProducts.Commands.CreateFavouriteProducts.CreateFavouriteProductsDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.FavouriteProducts.Commands.CreateFavouriteProducts.CreateFavouriteProductsDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.FavouriteProducts.Commands.CreateFavouriteProducts.CreateFavouriteProductsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Customer/DeleteFavouriteProducts": {
+      "post": {
+        "tags": ["Customer"],
+        "summary": "حذف محصولات مورد علاقه مشتری",
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.FavouriteProducts.Commands.DeleteFavouriteProducts.DeleteFavouriteProductsCommands"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.FavouriteProducts.Commands.DeleteFavouriteProducts.DeleteFavouriteProductsCommands"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.FavouriteProducts.Commands.DeleteFavouriteProducts.DeleteFavouriteProductsCommands"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.FavouriteProducts.Commands.DeleteFavouriteProducts.DeleteFavouriteProductsCommands"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Customer/ResetPassword": {
+      "post": {
+        "tags": ["Customer"],
+        "summary": "ریست کردن پسورد",
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Customers.Commands.UpdateCustomer.ResetPasswordDto"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Customers.Commands.UpdateCustomer.ResetPasswordDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Customers.Commands.UpdateCustomer.ResetPasswordDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Customers.Commands.UpdateCustomer.ResetPasswordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Customer/GoldStockValue": {
+      "get": {
+        "tags": ["Customer"],
+        "summary": "گرفتن ارزش صندوق",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Customer/OTPSmsForWallet": {
+      "post": {
+        "tags": ["Customer"],
+        "summary": "ارسال پیامک تائید فروش طلا",
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.WithdrawRequest.OTPSmsForWalletRequest"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.WithdrawRequest.OTPSmsForWalletRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.WithdrawRequest.OTPSmsForWalletRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.WithdrawRequest.OTPSmsForWalletRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Customer/GetCustomerLoginDetails": {
+      "post": {
+        "tags": ["Customer"],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.DTOs.Customer.GetCustomerLoginDetailsByMobileRequest"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.DTOs.Customer.GetCustomerLoginDetailsByMobileRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.DTOs.Customer.GetCustomerLoginDetailsByMobileRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.DTOs.Customer.GetCustomerLoginDetailsByMobileRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/Factor/GetFactorView": {
+      "get": {
+        "tags": ["Factor"],
+        "summary": "برگرداندن فاکتور",
+        "parameters": [
+          {
+            "name": "OrderId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Payment": {
+      "post": {
+        "tags": ["Payment"],
+        "summary": "پرداخت",
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Orders.Queries.OrderToPaymentVM"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Orders.Queries.OrderToPaymentVM"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Orders.Queries.OrderToPaymentVM"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Orders.Queries.OrderToPaymentVM"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Payment/VerifyByHttpClient": {
+      "get": {
+        "tags": ["Payment"],
+        "summary": "برگشت تائید درخواست از سمت زرین پال",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Payment/SubmitManualPayment": {
+      "post": {
+        "tags": ["Payment"],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.DTOs.Payment.SubmitManualPayment.SubmitManualPaymentRequest"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.DTOs.Payment.SubmitManualPayment.SubmitManualPaymentRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.DTOs.Payment.SubmitManualPayment.SubmitManualPaymentRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.DTOs.Payment.SubmitManualPayment.SubmitManualPaymentRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Payment/ReportFactor": {
+      "get": {
+        "tags": ["Payment"],
+        "summary": "گزارش خروجی فاکتور",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Payment/GeneratePDF": {
+      "get": {
+        "tags": ["Payment"],
+        "summary": "خروجی فاکتور به صورت PDF",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Payment/SendAuthority": {
+      "get": {
+        "tags": ["Payment"],
+        "summary": "ای پی آی تست جهت ارسال اتوریتی",
+        "parameters": [
+          {
+            "name": "authority",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Payment/SepVerify": {
+      "post": {
+        "tags": ["Payment"],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "MID": {
+                    "type": "string"
+                  },
+                  "State": {
+                    "type": "string"
+                  },
+                  "Status": {
+                    "type": "string"
+                  },
+                  "RRN": {
+                    "type": "string"
+                  },
+                  "RefNum": {
+                    "type": "string"
+                  },
+                  "ResNum": {
+                    "type": "string"
+                  },
+                  "TerminalId": {
+                    "type": "string"
+                  },
+                  "TraceNO": {
+                    "type": "string"
+                  },
+                  "Amount": {
+                    "type": "string"
+                  },
+                  "Wage": {
+                    "type": "string"
+                  },
+                  "SecurePan": {
+                    "type": "string"
+                  },
+                  "HashedCardNumber": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": "اس ام اس ارسال نشد",
+              "encoding": {
+                "MID": {
+                  "style": "form"
+                },
+                "State": {
+                  "style": "form"
+                },
+                "Status": {
+                  "style": "form"
+                },
+                "RRN": {
+                  "style": "form"
+                },
+                "RefNum": {
+                  "style": "form"
+                },
+                "ResNum": {
+                  "style": "form"
+                },
+                "TerminalId": {
+                  "style": "form"
+                },
+                "TraceNO": {
+                  "style": "form"
+                },
+                "Amount": {
+                  "style": "form"
+                },
+                "Wage": {
+                  "style": "form"
+                },
+                "SecurePan": {
+                  "style": "form"
+                },
+                "HashedCardNumber": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Payment/VerifyTransaction": {
+      "post": {
+        "tags": ["Payment"],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "RefNum": {
+                    "type": "string"
+                  },
+                  "TerminalNumber": {
+                    "type": "integer",
+                    "format": "int64"
+                  }
+                }
+              },
+              "example": "اس ام اس ارسال نشد",
+              "encoding": {
+                "RefNum": {
+                  "style": "form"
+                },
+                "TerminalNumber": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Payment/WithdrawGoldRequest": {
+      "post": {
+        "tags": ["Payment"],
+        "summary": "چک کردن کد ارسالی گنجینه",
+        "requestBody": {
+          "description": "",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.WithdrawRequest.Commands.UpdateWithdrawRequest.UpdateWithdrawGoldRequestDto"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.WithdrawRequest.Commands.UpdateWithdrawRequest.UpdateWithdrawGoldRequestDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.WithdrawRequest.Commands.UpdateWithdrawRequest.UpdateWithdrawGoldRequestDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.WithdrawRequest.Commands.UpdateWithdrawRequest.UpdateWithdrawGoldRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Payment/GoldBox": {
+      "post": {
+        "tags": ["Payment"],
+        "summary": "خرید صندوق طلا",
+        "requestBody": {
+          "description": "",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.GoldRialTransaction.Queries.BuyPaymentGoldRialTransacion"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.GoldRialTransaction.Queries.BuyPaymentGoldRialTransacion"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.GoldRialTransaction.Queries.BuyPaymentGoldRialTransacion"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.GoldRialTransaction.Queries.BuyPaymentGoldRialTransacion"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Payment/PayPingVerify": {
+      "post": {
+        "tags": ["Payment"],
+        "summary": "برگشت تائید درخواست پینگ پی",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "errorCode": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "data": {
+                    "type": "string"
+                  },
+                  "data.clientRefId": {
+                    "type": "string"
+                  },
+                  "data.paymentCode": {
+                    "type": "string"
+                  },
+                  "data.amount": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "data.paymentRefId": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "data.gatewayAmount": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "data.cardNumber": {
+                    "type": "string"
+                  },
+                  "data.cardHashPan": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": "اس ام اس ارسال نشد",
+              "encoding": {
+                "status": {
+                  "style": "form"
+                },
+                "errorCode": {
+                  "style": "form"
+                },
+                "data": {
+                  "style": "form"
+                },
+                "data.clientRefId": {
+                  "style": "form"
+                },
+                "data.paymentCode": {
+                  "style": "form"
+                },
+                "data.amount": {
+                  "style": "form"
+                },
+                "data.paymentRefId": {
+                  "style": "form"
+                },
+                "data.gatewayAmount": {
+                  "style": "form"
+                },
+                "data.cardNumber": {
+                  "style": "form"
+                },
+                "data.cardHashPan": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Payment/PardakhtNovin": {
+      "post": {
+        "tags": ["Payment"],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "RRN": {
+                    "type": "string"
+                  },
+                  "State": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "Token": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": "اس ام اس ارسال نشد",
+              "encoding": {
+                "RRN": {
+                  "style": "form"
+                },
+                "State": {
+                  "style": "form"
+                },
+                "Token": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Payment/TalaSeaVerify": {
+      "get": {
+        "tags": ["Payment"],
+        "summary": "بازگشت طلاسی",
+        "parameters": [
+          {
+            "name": "RequestId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "TrackingCode",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Payment/digify-bwdk": {
+      "get": {
+        "tags": ["Payment"],
+        "summary": "درخواست دیجی فای",
+        "parameters": [
+          {
+            "name": "SubproductId",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Payment/digify-verify": {
+      "get": {
+        "tags": ["Payment"],
+        "summary": "بازگشت دیجی فای",
+        "parameters": [
+          {
+            "name": "success",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "phone_number",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order_uuid",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "merchant_order_id",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "edit_basket",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Payment/digify-refund": {
+      "post": {
+        "tags": ["Payment"],
+        "summary": "بازگشت وجه دیجی فای",
+        "requestBody": {
+          "description": "",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.DTOs.Digify.Refund.RefundQuery"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.DTOs.Digify.Refund.RefundQuery"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.DTOs.Digify.Refund.RefundQuery"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.DTOs.Digify.Refund.RefundQuery"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Payment/taline-verify": {
+      "get": {
+        "tags": ["Payment"],
+        "summary": "بازگشت طلاین",
+        "parameters": [
+          {
+            "name": "payment_id",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order_id",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "amount",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "transaction_id",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Product/MenuBar": {
+      "get": {
+        "tags": ["Product"],
+        "summary": "Retrieves the top menu bar categories for the main page.\r\nمنو بار بالای صفحه",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Product/GetLastTopic": {
+      "get": {
+        "tags": ["Product"],
+        "summary": "برگرداند هیرو بالای صفحه اگر true بفرستید",
+        "parameters": [
+          {
+            "name": "isHero",
+            "in": "query",
+            "description": "hero",
+            "schema": {
+              "type": "boolean",
+              "description": "hero"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Product/GetProductByFilter": {
+      "get": {
+        "tags": ["Product"],
+        "summary": "فیلتر محصولات با استفاده از پارامتر های ورودی",
+        "parameters": [
+          {
+            "name": "isLowPrice",
+            "in": "query",
+            "description": "اختیاری. true یعنی فقط کالاهای کم‌اجرت یا نو.",
+            "schema": {
+              "type": "boolean",
+              "description": "اختیاری. true یعنی فقط کالاهای کم‌اجرت یا نو."
+            }
+          },
+          {
+            "name": "MaxWeight",
+            "in": "query",
+            "description": "اختیاری. بیشینه وزن به گرم. پیش‌فرض کد 0 است.",
+            "schema": {
+              "type": "number",
+              "description": "اختیاری. بیشینه وزن به گرم. پیش‌فرض کد 0 است.",
+              "format": "double"
+            }
+          },
+          {
+            "name": "MinWeight",
+            "in": "query",
+            "description": "اختیاری. کمینه وزن به گرم. پیش‌فرض کد 0 است.",
+            "schema": {
+              "type": "number",
+              "description": "اختیاری. کمینه وزن به گرم. پیش‌فرض کد 0 است.",
+              "format": "double"
+            }
+          },
+          {
+            "name": "MinCustomMade",
+            "in": "query",
+            "description": "اختیاری. کمینه درصد اجرت. پیش‌فرض کد -1 است.",
+            "schema": {
+              "type": "integer",
+              "description": "اختیاری. کمینه درصد اجرت. پیش‌فرض کد -1 است.",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "MaxCustomMade",
+            "in": "query",
+            "description": "اختیاری. بیشینه درصد اجرت. پیش‌فرض کد -1 است.",
+            "schema": {
+              "type": "integer",
+              "description": "اختیاری. بیشینه درصد اجرت. پیش‌فرض کد -1 است.",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "MinPrice",
+            "in": "query",
+            "description": "اختیاری. کمینه قیمت. پیش‌فرض کد -1 است.",
+            "schema": {
+              "type": "integer",
+              "description": "اختیاری. کمینه قیمت. پیش‌فرض کد -1 است.",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "MaxPrice",
+            "in": "query",
+            "description": "اختیاری. بیشینه قیمت. پیش‌فرض کد -1 است.",
+            "schema": {
+              "type": "integer",
+              "description": "اختیاری. بیشینه قیمت. پیش‌فرض کد -1 است.",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "InStock",
+            "in": "query",
+            "description": "اختیاری. true یعنی فقط کالاهای موجود.",
+            "schema": {
+              "type": "boolean",
+              "description": "اختیاری. true یعنی فقط کالاهای موجود."
+            }
+          },
+          {
+            "name": "MinLength",
+            "in": "query",
+            "description": "اختیاری. کمینه طول. پیش‌فرض کد 0 است.",
+            "schema": {
+              "type": "number",
+              "description": "اختیاری. کمینه طول. پیش‌فرض کد 0 است.",
+              "format": "float"
+            }
+          },
+          {
+            "name": "MaxLength",
+            "in": "query",
+            "description": "اختیاری. بیشینه طول. پیش‌فرض کد 0 است.",
+            "schema": {
+              "type": "number",
+              "description": "اختیاری. بیشینه طول. پیش‌فرض کد 0 است.",
+              "format": "float"
+            }
+          },
+          {
+            "name": "MinWidth",
+            "in": "query",
+            "description": "اختیاری. کمینه عرض. پیش‌فرض کد 0 است.",
+            "schema": {
+              "type": "number",
+              "description": "اختیاری. کمینه عرض. پیش‌فرض کد 0 است.",
+              "format": "float"
+            }
+          },
+          {
+            "name": "MaxWidth",
+            "in": "query",
+            "description": "اختیاری. بیشینه عرض. پیش‌فرض کد 0 است.",
+            "schema": {
+              "type": "number",
+              "description": "اختیاری. بیشینه عرض. پیش‌فرض کد 0 است.",
+              "format": "float"
+            }
+          },
+          {
+            "name": "MinSize",
+            "in": "query",
+            "description": "اختیاری. کمینه سایز. پیش‌فرض کد 0 است.",
+            "schema": {
+              "type": "integer",
+              "description": "اختیاری. کمینه سایز. پیش‌فرض کد 0 است.",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "MaxSize",
+            "in": "query",
+            "description": "اختیاری. بیشینه سایز. پیش‌فرض کد 0 است.",
+            "schema": {
+              "type": "integer",
+              "description": "اختیاری. بیشینه سایز. پیش‌فرض کد 0 است.",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "Name",
+            "in": "query",
+            "description": "اختیاری. بخشی از نام کالا. پیش‌فرض رشته خالی است.",
+            "schema": {
+              "type": "string",
+              "description": "اختیاری. بخشی از نام کالا. پیش‌فرض رشته خالی است."
+            }
+          },
+          {
+            "name": "CategoryID",
+            "in": "query",
+            "description": "اختیاری. شناسه دسته‌بندی. پیش‌فرض کد 0 است.",
+            "schema": {
+              "type": "integer",
+              "description": "اختیاری. شناسه دسته‌بندی. پیش‌فرض کد 0 است.",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Brands",
+            "in": "query",
+            "description": "اختیاری. شناسه برندها.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "format": "int64"
+              },
+              "description": "اختیاری. شناسه برندها."
+            }
+          },
+          {
+            "name": "Newest",
+            "in": "query",
+            "description": "اختیاری. true یعنی مرتب‌سازی بر اساس جدیدترین.",
+            "schema": {
+              "type": "boolean",
+              "description": "اختیاری. true یعنی مرتب‌سازی بر اساس جدیدترین."
+            }
+          },
+          {
+            "name": "BestSelling",
+            "in": "query",
+            "description": "اختیاری. true یعنی مرتب‌سازی بر اساس پرفروش‌ترین.",
+            "schema": {
+              "type": "boolean",
+              "description": "اختیاری. true یعنی مرتب‌سازی بر اساس پرفروش‌ترین."
+            }
+          },
+          {
+            "name": "MostExpensive",
+            "in": "query",
+            "description": "اختیاری. true یعنی مرتب‌سازی بر اساس گران‌ترین.",
+            "schema": {
+              "type": "boolean",
+              "description": "اختیاری. true یعنی مرتب‌سازی بر اساس گران‌ترین."
+            }
+          },
+          {
+            "name": "Cheapest",
+            "in": "query",
+            "description": "اختیاری. true یعنی مرتب‌سازی بر اساس ارزان‌ترین.",
+            "schema": {
+              "type": "boolean",
+              "description": "اختیاری. true یعنی مرتب‌سازی بر اساس ارزان‌ترین."
+            }
+          },
+          {
+            "name": "UsageCategory_Id",
+            "in": "query",
+            "description": "اختیاری. شناسه نوع دسته‌بندی. پیش‌فرض کد -1 است.",
+            "schema": {
+              "type": "integer",
+              "description": "اختیاری. شناسه نوع دسته‌بندی. پیش‌فرض کد -1 است.",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "ColorId",
+            "in": "query",
+            "description": "اختیاری. شناسه رنگ. پیش‌فرض کد -1 است.",
+            "schema": {
+              "type": "integer",
+              "description": "اختیاری. شناسه رنگ. پیش‌فرض کد -1 است.",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "PageNumber",
+            "in": "query",
+            "description": "شماره صفحه",
+            "schema": {
+              "type": "integer",
+              "description": "شماره صفحه",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "description": "تعداد در صفحه",
+            "schema": {
+              "type": "integer",
+              "description": "تعداد در صفحه",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Product/SpecialCat": {
+      "get": {
+        "tags": ["Product"],
+        "summary": "برگرداندن دسته بندی های خاص",
+        "parameters": [
+          {
+            "name": "IsSpecialCat",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Product/ProductBrand": {
+      "get": {
+        "tags": ["Product"],
+        "summary": "Retrieves all product brands.\r\nبرگرداندن تمام برند ها",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Product/IsPublishSocial": {
+      "get": {
+        "tags": ["Product"],
+        "summary": "برگرداندن تمام تاپیک های خاص",
+        "parameters": [
+          {
+            "name": "IsHero",
+            "in": "query",
+            "description": "IsHERO",
+            "schema": {
+              "type": "boolean",
+              "description": "IsHERO"
+            }
+          },
+          {
+            "name": "IsSpecialCat",
+            "in": "query",
+            "description": "IsSpecialCat",
+            "schema": {
+              "type": "boolean",
+              "description": "IsSpecialCat"
+            }
+          },
+          {
+            "name": "ID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Url",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "RefrenceUrl",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ImageUrl",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Summery",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PageNumber",
+            "in": "query",
+            "description": "شماره صفحه",
+            "schema": {
+              "type": "integer",
+              "description": "شماره صفحه",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "description": "تعداد در صفحه",
+            "schema": {
+              "type": "integer",
+              "description": "تعداد در صفحه",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Product/ProductDetail": {
+      "get": {
+        "tags": ["Product"],
+        "summary": "گرفتن جزییات محصول  با ایدی خود محصول",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Product/ProductComments": {
+      "get": {
+        "tags": ["Product"],
+        "summary": "با ایدی محصول ----گرفتن بخش پرسش پاسخ یا کامن هر محصول زیر صفحه جزییات محصول",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Product/SimilarProducts": {
+      "post": {
+        "tags": ["Product"],
+        "summary": "گرفتن محصولات مشابه",
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Products.Queries.GetProduct.GetSimilarProductsCommand"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Products.Queries.GetProduct.GetSimilarProductsCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Products.Queries.GetProduct.GetSimilarProductsCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Products.Queries.GetProduct.GetSimilarProductsCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Product/CompareSubProducts": {
+      "get": {
+        "tags": ["Product"],
+        "summary": "مقایسه ساب پروداکت با ورودی ایدی",
+        "parameters": [
+          {
+            "name": "Ids",
+            "in": "query",
+            "description": "شناسه محصولات",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "format": "int64"
+              },
+              "description": "شناسه محصولات"
+            }
+          },
+          {
+            "name": "PageNumber",
+            "in": "query",
+            "description": "شماره صفحه",
+            "schema": {
+              "type": "integer",
+              "description": "شماره صفحه",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "description": "تعداد در صفحه",
+            "schema": {
+              "type": "integer",
+              "description": "تعداد در صفحه",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Product/GetSubProductListByName": {
+      "get": {
+        "tags": ["Product"],
+        "summary": "برگرداندن لیستی از ساب پروداکت با ورودی نام",
+        "parameters": [
+          {
+            "name": "Name",
+            "in": "query",
+            "description": "نام",
+            "schema": {
+              "type": "string",
+              "description": "نام"
+            }
+          },
+          {
+            "name": "PageNumber",
+            "in": "query",
+            "description": "شماره صفحه",
+            "schema": {
+              "type": "integer",
+              "description": "شماره صفحه",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "description": "تعداد در صفحه",
+            "schema": {
+              "type": "integer",
+              "description": "تعداد در صفحه",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Product/GetTimeLine": {
+      "get": {
+        "tags": ["Product"],
+        "summary": "برگرداندن درباره ما",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Product/GetSubProductPrice": {
+      "post": {
+        "tags": ["Product"],
+        "summary": "برگرداندن قیمت محصولات",
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.SubProducts.Queries.GetAllSubProducts.GetAllSubProductByIdsCommand"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.SubProducts.Queries.GetAllSubProducts.GetAllSubProductByIdsCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.SubProducts.Queries.GetAllSubProducts.GetAllSubProductByIdsCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.SubProducts.Queries.GetAllSubProducts.GetAllSubProductByIdsCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Product/GetLastPrice": {
+      "get": {
+        "tags": ["Product"],
+        "summary": "برگرداندن مظنه",
+        "parameters": [
+          {
+            "name": "Title",
+            "in": "query",
+            "description": "عنوان",
+            "schema": {
+              "type": "string",
+              "description": "عنوان"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Product/CreateProductComments": {
+      "post": {
+        "tags": ["Product"],
+        "summary": "ذخیره سازی کامنت در برای محصول",
+        "parameters": [
+          {
+            "name": "ProductID",
+            "in": "query",
+            "description": "شناسه محصول",
+            "schema": {
+              "type": "integer",
+              "description": "شناسه محصول",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Description",
+            "in": "query",
+            "description": "متن",
+            "schema": {
+              "type": "string",
+              "description": "متن"
+            }
+          },
+          {
+            "name": "ReplyToID",
+            "in": "query",
+            "description": "پاسخ به",
+            "schema": {
+              "type": "integer",
+              "description": "پاسخ به",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Product/CreateProductCommentsRate": {
+      "post": {
+        "tags": ["Product"],
+        "summary": "ذخیره سازی امتیاز برای هر کامنت",
+        "parameters": [
+          {
+            "name": "IsLike",
+            "in": "query",
+            "description": "لایک؟",
+            "schema": {
+              "type": "boolean",
+              "description": "لایک؟"
+            }
+          },
+          {
+            "name": "CommentID",
+            "in": "query",
+            "description": "شناسه کامنت",
+            "schema": {
+              "type": "integer",
+              "description": "شناسه کامنت",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Product/SubProductFilter": {
+      "get": {
+        "tags": ["Product"],
+        "summary": "فیلتر محصولات با استفاده از پارامتر های ورودی",
+        "parameters": [
+          {
+            "name": "Name",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "InStock",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageNumber",
+            "in": "query",
+            "description": "شماره صفحه",
+            "schema": {
+              "type": "integer",
+              "description": "شماره صفحه",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "description": "تعداد در صفحه",
+            "schema": {
+              "type": "integer",
+              "description": "تعداد در صفحه",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Product/CalculateGoldIndex": {
+      "get": {
+        "tags": ["Product"],
+        "summary": "",
+        "parameters": [
+          {
+            "name": "GoldWeight",
+            "in": "query",
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          {
+            "name": "Price",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Product/RawGoldFeeAndGold18": {
+      "get": {
+        "tags": ["Product"],
+        "summary": "برگرداندن کارمزد و طلای خام",
+        "parameters": [
+          {
+            "name": "OrderId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Product/colors": {
+      "get": {
+        "tags": ["Product"],
+        "summary": "لیست اطلاعات رنگ محصولات",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Telegram/PostSalesInvoice": {
+      "post": {
+        "tags": ["Telegram"],
+        "summary": "ارسال پیام فروش محصول",
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.DTOs.Telegram.PostSalesInvoiceRequest"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.DTOs.Telegram.PostSalesInvoiceRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.DTOs.Telegram.PostSalesInvoiceRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.DTOs.Telegram.PostSalesInvoiceRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Telegram/PostGoldTransactionSale": {
+      "post": {
+        "tags": ["Telegram"],
+        "summary": "ارسال پیام فروش گنجینه",
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.DTOs.Telegram.PostGoldTransactionRequest"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.DTOs.Telegram.PostGoldTransactionRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.DTOs.Telegram.PostGoldTransactionRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.DTOs.Telegram.PostGoldTransactionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Telegram/PostGoldTransactionPurchase": {
+      "post": {
+        "tags": ["Telegram"],
+        "summary": "ارسال پیام خرید گنجینه",
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.DTOs.Telegram.PostGoldTransactionRequest"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.DTOs.Telegram.PostGoldTransactionRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.DTOs.Telegram.PostGoldTransactionRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.DTOs.Telegram.PostGoldTransactionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Telegram/PostImageWithUrl": {
+      "post": {
+        "tags": ["Telegram"],
+        "summary": "ارسال تصویر",
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.DTOs.Telegram.PostImageWithUrlRequest"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.DTOs.Telegram.PostImageWithUrlRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.DTOs.Telegram.PostImageWithUrlRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.DTOs.Telegram.PostImageWithUrlRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Telegram/TelegramSendFile": {
+      "post": {
+        "tags": ["Telegram"],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.DTOs.Telegram.SendFileToChannel"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.DTOs.Telegram.SendFileToChannel"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.DTOs.Telegram.SendFileToChannel"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.DTOs.Telegram.SendFileToChannel"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Validation/ValidateNationalCodeAndMobileRequest": {
+      "get": {
+        "tags": ["Validation"],
+        "parameters": [
+          {
+            "name": "Mobile",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "NationalCode",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "CustomerIntent",
+            "in": "query",
+            "description": "مقادیر مجاز:\n* `1` = Buy — قصد خرید\n* `2` = Invest — قصد سرمایه‌گذاری\n* `3` = CompletePurchase — تکمیل خرید قبلی",
+            "schema": {
+              "enum": [1, 2, 3],
+              "type": "integer",
+              "description": "مقادیر مجاز:\n* `1` = Buy — قصد خرید\n* `2` = Invest — قصد سرمایه‌گذاری\n* `3` = CompletePurchase — تکمیل خرید قبلی",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Validation/MobileAndNationalCodeInquiry": {
+      "get": {
+        "tags": ["Validation"],
+        "parameters": [
+          {
+            "name": "NationalCode",
+            "in": "query",
+            "description": "کدملی",
+            "schema": {
+              "pattern": "^(?!.*[۰-۹])\\d{10}$",
+              "type": "string",
+              "description": "کدملی"
+            }
+          },
+          {
+            "name": "Mobile",
+            "in": "query",
+            "description": "شماره موبایل",
+            "required": true,
+            "schema": {
+              "maxLength": 20,
+              "pattern": "^(?:0|98|\\+98|\\+980|0098|098|00980)?(9\\d{9})$",
+              "type": "string",
+              "description": "شماره موبایل"
+            }
+          },
+          {
+            "name": "CustomerId",
+            "in": "query",
+            "description": "شناسه مشتری",
+            "schema": {
+              "type": "integer",
+              "description": "شناسه مشتری",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Weblog/GetAllTopicList": {
+      "get": {
+        "tags": ["Weblog"],
+        "summary": "برگرداندن لیست تاپیک ها",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Weblog/GetTopicDetial": {
+      "get": {
+        "tags": ["Weblog"],
+        "summary": "برگرداندن جزئیات تاپیک",
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Topics.Queries.GetTopicDetialByIdRequst"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Topics.Queries.GetTopicDetialByIdRequst"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Topics.Queries.GetTopicDetialByIdRequst"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.Topics.Queries.GetTopicDetialByIdRequst"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Weblog/GetTopicComments": {
+      "get": {
+        "tags": ["Weblog"],
+        "summary": "برگرداندن کامنت های هر تاپیک",
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.TopicComments.Queries.GetTopicCommentsQueryRequest"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.TopicComments.Queries.GetTopicCommentsQueryRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.TopicComments.Queries.GetTopicCommentsQueryRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application.Features.TopicComments.Queries.GetTopicCommentsQueryRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Weblog/CreateTopicComments": {
+      "post": {
+        "tags": ["Weblog"],
+        "summary": "ذخیره سازی کامنت",
+        "parameters": [
+          {
+            "name": "TopicID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Description",
+            "in": "query",
+            "description": "متن",
+            "schema": {
+              "type": "string",
+              "description": "متن"
+            }
+          },
+          {
+            "name": "IsAccept",
+            "in": "query",
+            "description": "تایید شد",
+            "schema": {
+              "type": "boolean",
+              "description": "تایید شد"
+            }
+          },
+          {
+            "name": "ReplyToID",
+            "in": "query",
+            "description": "پاسخ به",
+            "schema": {
+              "type": "integer",
+              "description": "پاسخ به",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Weblog/CreateTopicCommentsRate": {
+      "post": {
+        "tags": ["Weblog"],
+        "summary": "ذخیره سازی امتیاز برای هر کامنت",
+        "parameters": [
+          {
+            "name": "IsLike",
+            "in": "query",
+            "description": "لایک؟",
+            "schema": {
+              "type": "boolean",
+              "description": "لایک؟"
+            }
+          },
+          {
+            "name": "CommentID",
+            "in": "query",
+            "description": "شناسه کامنت",
+            "schema": {
+              "type": "integer",
+              "description": "شناسه کامنت",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Weblog/GetContactUsInfo": {
+      "get": {
+        "tags": ["Weblog"],
+        "summary": "برگرداندن اطلاعات صفحه تماس با ما",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Weblog/CreateContactMessage": {
+      "post": {
+        "tags": ["Weblog"],
+        "summary": "ذخیره سازی پیام در صفحه تماس با ما",
+        "parameters": [
+          {
+            "name": "Type_ID",
+            "in": "query",
+            "description": "شناسه نوع مخاطب",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "description": "شناسه نوع مخاطب",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "LastName",
+            "in": "query",
+            "description": "نام و نام خانوادگی",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "نام و نام خانوادگی"
+            }
+          },
+          {
+            "name": "PhoneNumber",
+            "in": "query",
+            "description": "شماره موبایل",
+            "required": true,
+            "schema": {
+              "pattern": "^(?:0|98|\\+98|\\+980|0098|098|00980)?(9\\d{9})$",
+              "type": "string",
+              "description": "شماره موبایل"
+            }
+          },
+          {
+            "name": "Title",
+            "in": "query",
+            "description": "عنوان",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "عنوان"
+            }
+          },
+          {
+            "name": "Content",
+            "in": "query",
+            "description": "متن",
+            "schema": {
+              "type": "string",
+              "description": "متن"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Weblog/SubscribeNewsLetter": {
+      "post": {
+        "tags": ["Weblog"],
+        "summary": "عضویت در خبرنامه",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "Email": {
+                    "maxLength": 50,
+                    "pattern": "^\\S+@\\S+\\.\\S+$",
+                    "type": "string"
+                  }
+                }
+              },
+              "example": "اس ام اس ارسال نشد",
+              "encoding": {
+                "Email": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Weblog/GetFAQsList": {
+      "get": {
+        "tags": ["Weblog"],
+        "summary": "برگرداندن اطلاعات پرسش و پاسخ",
+        "parameters": [
+          {
+            "name": "PageNumber",
+            "in": "query",
+            "description": "شماره صفحه",
+            "schema": {
+              "type": "integer",
+              "description": "شماره صفحه",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "description": "تعداد در صفحه",
+            "schema": {
+              "type": "integer",
+              "description": "تعداد در صفحه",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/Weblog/GetSizeGuideByCategoryId": {
+      "get": {
+        "tags": ["Weblog"],
+        "summary": "برگرداندن اطلاعات راهنمای سایز بوسیله شناسه دسته بندی",
+        "parameters": [
+          {
+            "name": "Category_Id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Application.DTOs.Customer.GetCustomerLoginDetailsByMobileRequest": {
+        "type": "object",
+        "properties": {
+          "mobileNumber": {
+            "type": "string",
+            "description": "شماره موبایل",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Application.DTOs.Digify.Refund.RefundQuery": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "reason": {
+            "type": "string",
+            "nullable": true
+          },
+          "amount": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Application.DTOs.Payment.SubmitManualPayment.SubmitManualPaymentRequest": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "fullName": {
+            "type": "string",
+            "nullable": true
+          },
+          "mobileNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Application.DTOs.Telegram.PostGoldTransactionRequest": {
+        "type": "object",
+        "properties": {
+          "registerDateTime": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "orderId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "fullName": {
+            "type": "string",
+            "nullable": true
+          },
+          "totalPrice": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "gold18": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "weight": {
+            "type": "string",
+            "nullable": true
+          },
+          "customerId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Application.DTOs.Telegram.PostImageWithUrlRequest": {
+        "type": "object",
+        "properties": {
+          "imageUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "caption": {
+            "type": "string",
+            "nullable": true
+          },
+          "filename": {
+            "type": "string",
+            "nullable": true
+          },
+          "telegramToken": {
+            "type": "string",
+            "nullable": true
+          },
+          "channel": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Application.DTOs.Telegram.PostSalesInvoiceRequest": {
+        "type": "object",
+        "properties": {
+          "saleType": {
+            "type": "string",
+            "nullable": true
+          },
+          "registerDateTime": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "orderId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "customerId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "fullName": {
+            "type": "string",
+            "nullable": true
+          },
+          "totalPrice": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "paid": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "gold18": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "weight": {
+            "type": "string",
+            "nullable": true
+          },
+          "gateWay": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Application.DTOs.Telegram.SendFileToChannel": {
+        "type": "object",
+        "properties": {
+          "filePath": {
+            "type": "string",
+            "nullable": true
+          },
+          "fileName": {
+            "type": "string",
+            "nullable": true
+          },
+          "caption": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Application.Features.Addresses.Commands.CreateAddresses.CreateAddressesDto": {
+        "required": ["detail", "title"],
+        "type": "object",
+        "properties": {
+          "detail": {
+            "minLength": 1,
+            "type": "string",
+            "description": "آدرس"
+          },
+          "title": {
+            "minLength": 1,
+            "type": "string",
+            "description": "عنوان"
+          },
+          "city_ID": {
+            "type": "integer",
+            "description": "شهر",
+            "format": "int32"
+          },
+          "phone": {
+            "type": "string",
+            "description": "تلفن ثابت",
+            "nullable": true
+          },
+          "postCode": {
+            "type": "string",
+            "description": "کدپستی",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Application.Features.Addresses.Commands.DeleteAddresses.DeleteAddressesCommands": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "شناسه",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Application.Features.Addresses.Commands.UpdateAddresses.SetAddressIsMasterCommand": {
+        "type": "object",
+        "properties": {
+          "addressId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Application.Features.Addresses.Commands.UpdateAddresses.UpdateAddressesCommands": {
+        "required": ["detail", "title"],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "title": {
+            "minLength": 1,
+            "type": "string",
+            "description": "عنوان آدرس (مانند خانه یا محل کار)"
+          },
+          "detail": {
+            "minLength": 1,
+            "type": "string",
+            "description": "جزئیات"
+          },
+          "city_ID": {
+            "type": "integer",
+            "description": "شهر",
+            "format": "int32"
+          },
+          "phone": {
+            "type": "string",
+            "description": "تلفن ثابت",
+            "nullable": true
+          },
+          "postCode": {
+            "type": "string",
+            "description": "کدپستی",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Application.Features.Authentication.SendOtpCodeCommand": {
+        "required": ["mobileNumber"],
+        "type": "object",
+        "properties": {
+          "mobileNumber": {
+            "minLength": 1,
+            "pattern": "^(?:0|98|\\+98|\\+980|0098|098|00980)?(9\\d{9})$",
+            "type": "string",
+            "description": "اجباری. شماره موبایل ایران، مانند 09121234567. پیشوندهای 0، 98 و +98 پذیرفته می‌شوند. در صورت خالی یا نامعتبر بودن، قبل از اجرای اکشن خطای اعتبارسنجی 400 برمی‌گردد."
+          }
+        },
+        "additionalProperties": false
+      },
+      "Application.Features.Authentication.VerifyOtpDto": {
+        "type": "object",
+        "properties": {
+          "isNewCustomer": {
+            "type": "boolean",
+            "description": "true یعنی در همین درخواست تأیید، مشتری جدید ساخته شده است. اگر مشتری از قبل وجود داشت، false است."
+          }
+        },
+        "additionalProperties": false,
+        "description": "نتیجه تأیید کد یکبارمصرف."
+      },
+      "Application.Features.BaleBot.Command.SendPhotoCommand": {
+        "type": "object",
+        "properties": {
+          "imageUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "caption": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Application.Features.BaleBot.Command.SendTextCommand": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Application.Features.Cart.Commands.CreateCart.UpdateInformationConfirmDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "maxLength": 150,
+            "type": "string",
+            "description": "نام",
+            "nullable": true
+          },
+          "lastName": {
+            "maxLength": 150,
+            "type": "string",
+            "description": "نام خانوادگی",
+            "nullable": true
+          },
+          "nationalCode": {
+            "maxLength": 150,
+            "pattern": "^(?!(\\d)\\1{9})\\d{10}$",
+            "type": "string",
+            "description": "کدملی",
+            "nullable": true
+          },
+          "customerFirstName": {
+            "maxLength": 150,
+            "type": "string",
+            "description": "نام مشتری",
+            "nullable": true
+          },
+          "customerLastName": {
+            "maxLength": 150,
+            "type": "string",
+            "description": "نام خانوادگی مشتری",
+            "nullable": true
+          },
+          "description": {
+            "maxLength": 450,
+            "type": "string",
+            "description": "توضیحات",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Application.Features.Customers.Commands.UpdateCustomer.ResetPasswordDto": {
+        "type": "object",
+        "properties": {
+          "oldPassword": {
+            "type": "string",
+            "description": "پسورد قبلی",
+            "nullable": true
+          },
+          "newPassword": {
+            "type": "string",
+            "description": "پسورد جدید",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Application.Features.FavouriteProducts.Commands.CreateFavouriteProducts.CreateFavouriteProductsDto": {
+        "type": "object",
+        "properties": {
+          "productID": {
+            "type": "integer",
+            "description": "شناسه محصول",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Application.Features.FavouriteProducts.Commands.DeleteFavouriteProducts.DeleteFavouriteProductsCommands": {
+        "type": "object",
+        "properties": {
+          "productID": {
+            "type": "integer",
+            "description": "شناسه محصول",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Application.Features.GoldRialTransaction.Queries.BuyPaymentGoldRialTransacion": {
+        "type": "object",
+        "properties": {
+          "goldWeight": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "price": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "bankName": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Application.Features.Orders.Queries.OrderToPaymentVM": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "order_Id": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "bankName": {
+            "type": "string",
+            "nullable": true
+          },
+          "withdrawalRequestId": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "fromRewardCredit": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Application.Features.ProductBrands.Queries.GetAllProductBrand.CustomerLogin": {
+        "type": "object",
+        "properties": {
+          "mobileNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Application.Features.ProductBrands.Queries.GetAllProductBrand.FakeCustomerLogin": {
+        "type": "object",
+        "properties": {
+          "mobileNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "hash": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Application.Features.Products.Queries.GetProduct.GetSimilarProductsCommand": {
+        "type": "object",
+        "properties": {
+          "pageNumber": {
+            "type": "integer",
+            "description": "شماره صفحه",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "description": "تعداد در صفحه",
+            "format": "int32"
+          },
+          "id": {
+            "type": "integer",
+            "description": "شناسه محصول",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Application.Features.SubProducts.Queries.GetAllSubProducts.GetAllSubProductByIdsCommand": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "description": "شناسه محصول",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Application.Features.TopicComments.Queries.GetTopicCommentsQueryRequest": {
+        "type": "object",
+        "properties": {
+          "topic_id": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Application.Features.Topics.Queries.GetTopicDetialByIdRequst": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Application.Features.WithdrawRequest.Commands.UpdateWithdrawRequest.UpdateWithdrawGoldRequestDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "goldWeight": {
+            "type": "number",
+            "format": "float"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Application.Features.WithdrawRequest.OTPSmsForWalletRequest": {
+        "type": "object",
+        "properties": {
+          "goldWeight": {
+            "type": "number",
+            "format": "float"
+          },
+          "orderId": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Remas.API.Swagger.ApiFailureResponse": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "پیام خطا به فارسی، مطابق همان متنی که API برمی‌گرداند.",
+            "nullable": true
+          },
+          "success": {
+            "type": "boolean",
+            "description": "در پاسخ خطا false است."
+          },
+          "content": {
+            "description": "در پاسخ خطای BadResult معمولاً خالی است.",
+            "nullable": true
+          },
+          "meta": {
+            "description": "در پاسخ خطا خالی است.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "شکل واقعی پاسخ ناموفق متدهای BadResult.\r\nاین نوع فقط برای مستندات Swagger است و در اجرای API استفاده نمی‌شود."
+      },
+      "Remas.API.Swagger.ApiSuccessResponse`1[Application.Features.Authentication.VerifyOtpDto]": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "پیام نتیجه. در برخی پاسخ‌های موفق خالی است.",
+            "nullable": true
+          },
+          "success": {
+            "type": "boolean",
+            "description": "true یعنی عملیات موفق بوده است."
+          },
+          "content": {
+            "$ref": "#/components/schemas/Application.Features.Authentication.VerifyOtpDto"
+          },
+          "meta": {
+            "description": "فراداده تکمیلی، معمولاً صفحه‌بندی. در بیشتر پاسخ‌ها خالی است.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "شکل واقعی پاسخ موفق اکشن‌هایی که OkResult را برمی‌گردانند.\r\nاین نوع فقط برای مستندات Swagger است و در اجرای API استفاده نمی‌شود."
+      }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "type": "http",
+        "description": "Enter 'JWT' Authorization header",
+        "scheme": "Bearer"
+      }
+    }
+  },
+  "security": [
+    {
+      "Bearer": []
+    }
+  ]
+}

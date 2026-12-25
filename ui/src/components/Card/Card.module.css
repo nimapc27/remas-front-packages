@@ -1,0 +1,24 @@
+@layer ui {
+  .card {
+    border-radius: 12px;
+    border: 1px solid var(--Border-Divider-Soft);
+    background-color: var(--Surface-Background-BG-1);
+    color: var(--Text-Normal);
+    font-family: inherit;
+    padding: 16px;
+  }
+
+  .flat {
+    border-color: transparent;
+    background-color: var(--Surface-Background-BG-2);
+  }
+
+  .elevated {
+    border-color: transparent;
+    box-shadow: 0 4px 16px rgba(22, 23, 25, 0.08);
+  }
+
+  .compact {
+    padding: 12px;
+  }
+}

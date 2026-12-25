@@ -1,0 +1,55 @@
+@layer ui {
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-weight: var(--rm-label-weight);
+    white-space: nowrap;
+  }
+
+  .sm {
+    height: 22px;
+    padding-inline: 8px;
+    font-size: var(--rm-label-s-size);
+    line-height: 16px;
+  }
+
+  .md {
+    height: 26px;
+    padding-inline: 10px;
+    font-size: var(--rm-label-s-size);
+    line-height: var(--rm-label-s-line);
+  }
+
+  .neutral {
+    background-color: var(--Surface-Background-BG-2);
+    color: var(--Text-Normal);
+    border-color: var(--Border-Divider-Soft);
+  }
+
+  .primary {
+    background-color: var(--Surface-Containers-Primary-Light);
+    color: var(--Text-CTA-P);
+    border-color: var(--Border-Divider-CTA);
+  }
+
+  .secondary {
+    background-color: var(--Surface-Containers-Secondary-Light);
+    color: var(--Surface-Containers-Secondary);
+    border-color: var(--Surface-Containers-Secondary);
+  }
+
+  .success {
+    background-color: var(--Base-System-Success-L);
+    color: var(--Icon-Success);
+  }
+
+  .error {
+    background-color: var(--Base-System-Error-L);
+    color: var(--Icon-Error);
+  }
+}

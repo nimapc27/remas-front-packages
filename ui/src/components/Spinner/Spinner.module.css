@@ -1,0 +1,50 @@
+@layer ui {
+  .spinner {
+    display: inline-block;
+    border-style: solid;
+    border-color: currentColor;
+    border-inline-end-color: transparent;
+    border-radius: 50%;
+    animation: rm-spin 0.7s linear infinite;
+  }
+
+  .sm {
+    width: 16px;
+    height: 16px;
+    border-width: 2px;
+  }
+
+  .md {
+    width: 24px;
+    height: 24px;
+    border-width: 2.5px;
+  }
+
+  .lg {
+    width: 36px;
+    height: 36px;
+    border-width: 3px;
+  }
+
+  .primary {
+    color: var(--Surface-Containers-Primary);
+  }
+
+  .secondary {
+    color: var(--Surface-Containers-Secondary);
+  }
+
+  .neutral {
+    color: var(--Icon-Soft);
+  }
+
+  .onColor {
+    color: var(--Icon-On-Color);
+  }
+
+  @keyframes rm-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

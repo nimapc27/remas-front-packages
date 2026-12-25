@@ -1,0 +1,70 @@
+@layer ui {
+  .root {
+    display: grid;
+    gap: 6px;
+    font-family: inherit;
+  }
+
+  .label {
+    font-size: var(--rm-label-m-size);
+    line-height: var(--rm-label-m-line);
+    font-weight: var(--rm-label-weight);
+    color: var(--Text-Strong);
+  }
+
+  .selectWrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .select {
+    width: 100%;
+    height: 48px;
+    padding-inline-start: 12px;
+    padding-inline-end: 40px;
+    border-radius: var(--rm-radius-angle);
+    border: 1px solid var(--Border-Divider-Normal);
+    background-color: var(--Surface-Background-BG-1);
+    color: var(--Text-Normal);
+    font-family: inherit;
+    font-size: 14px;
+    appearance: none;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .chevron {
+    position: absolute;
+    inset-inline-end: 12px;
+    pointer-events: none;
+    color: var(--Icon-Normal);
+  }
+
+  .chevronDisabled {
+    color: var(--Icon-Disable);
+  }
+
+  .round {
+    border-radius: 16px;
+  }
+
+  .select:focus-visible {
+    border-color: var(--Border-Divider-CTA);
+  }
+
+  .select:disabled {
+    background-color: var(--Surface-Containers-Deactive);
+    color: var(--Text-Disable);
+    cursor: not-allowed;
+  }
+
+  .invalid {
+    border-color: var(--Icon-Error);
+  }
+
+  .error {
+    font-size: var(--rm-label-s-size);
+    color: var(--Icon-Error);
+  }
+}

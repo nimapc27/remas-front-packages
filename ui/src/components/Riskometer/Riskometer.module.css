@@ -1,0 +1,84 @@
+@layer ui {
+  .meter {
+    position: relative;
+    display: grid;
+    gap: 8px;
+    font-family: inherit;
+  }
+
+  .badgeRow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: center;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: center;
+    height: 32px;
+    padding: 4px 16px;
+    border-radius: var(--rm-radius-round);
+    color: var(--Text-On-Color);
+    font-size: var(--rm-label-l-size);
+    line-height: var(--rm-label-l-line);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .badge.zero {
+    grid-column: 1;
+  }
+
+  .badge.low {
+    grid-column: 2;
+  }
+
+  .badge.mid {
+    grid-column: 3;
+  }
+
+  .badge.high {
+    grid-column: 4;
+  }
+
+  .track {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    height: 16px;
+    border-radius: var(--rm-radius-round);
+    overflow: hidden;
+  }
+
+  .zero {
+    background-color: var(--Base-Primary-Primary-1);
+  }
+
+  .low {
+    background-color: var(--Base-System-Success);
+  }
+
+  .mid {
+    background-color: var(--Base-Secondary-Secondary-3);
+  }
+
+  .high {
+    background-color: var(--Base-System-Error);
+  }
+
+  .srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--rm-label-s-size);
+    color: var(--Icon-Soft);
+  }
+}

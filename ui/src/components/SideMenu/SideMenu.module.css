@@ -1,0 +1,106 @@
+@layer ui {
+  .nav {
+    display: flex;
+    flex-direction: column;
+    min-width: 220px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--Border-Divider-Soft);
+    background-color: var(--Surface-Background-BG-1);
+    font-family: inherit;
+  }
+
+  .flush {
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    height: 100%;
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+  }
+
+  .flush .list {
+    gap: 0;
+    padding-top: var(--rm-space-4);
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 42px;
+    padding-inline: 12px;
+    border-radius: 8px;
+    color: var(--Text-Normal);
+    font-size: var(--rm-label-m-size);
+    line-height: var(--rm-label-m-line);
+    text-decoration: none;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .flush .item {
+    border-radius: 0;
+    padding: var(--rm-space-3) var(--rm-space-6);
+    min-height: 48px;
+  }
+
+  .item:hover {
+    background-color: var(--Surface-Containers-Hover);
+  }
+
+  .active {
+    background-color: var(--Surface-Containers-Primary-Light);
+    color: var(--Text-CTA-P);
+    font-weight: var(--rm-label-weight);
+  }
+
+  .iconWrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .badge {
+    position: absolute;
+    inset-block-start: -5px;
+    inset-inline-start: -6px;
+    min-width: 16px;
+    height: 16px;
+    padding-inline: 4px;
+    border-radius: var(--rm-radius-round);
+    background-color: var(--Base-Primary-Primary-1);
+    color: var(--Text-On-Color);
+    font-size: 10px;
+    font-weight: var(--rm-label-weight);
+    line-height: 16px;
+    text-align: center;
+  }
+
+  .inlineBadge {
+    margin-inline-start: auto;
+    min-width: 18px;
+    height: 18px;
+    padding-inline: 6px;
+    border-radius: var(--rm-radius-round);
+    background-color: var(--Base-Primary-Primary-1);
+    color: var(--Text-On-Color);
+    font-size: 11px;
+    font-weight: var(--rm-label-weight);
+    line-height: 18px;
+    text-align: center;
+  }
+
+  .footer {
+    margin-top: auto;
+    padding: var(--rm-space-4) var(--rm-space-6);
+  }
+}

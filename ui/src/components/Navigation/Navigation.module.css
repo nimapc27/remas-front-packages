@@ -1,0 +1,40 @@
+@layer ui {
+  .appBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 56px;
+    padding-inline: 16px;
+    border-bottom: 1px solid var(--Border-Divider-Soft);
+    background-color: var(--Surface-Background-BG-1);
+    color: var(--Text-Strong);
+    font-family: inherit;
+  }
+
+  .bottomNav {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    min-height: 60px;
+    border-top: 1px solid var(--Border-Divider-Soft);
+    background-color: var(--Surface-Background-BG-1);
+    font-family: inherit;
+  }
+
+  .navItem {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 12px;
+    color: var(--Icon-Soft);
+    font-size: var(--rm-label-s-size);
+    text-decoration: none;
+  }
+
+  .active {
+    color: var(--Text-CTA-P);
+    font-weight: var(--rm-label-weight);
+  }
+}
