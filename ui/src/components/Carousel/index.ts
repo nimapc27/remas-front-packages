@@ -1,1 +1,6 @@
-export { Carousel, type CarouselProps } from "./Carousel";
+export {
+  Carousel,
+  CarouselDots,
+  type CarouselDotsProps,
+  type CarouselProps,
+} from "./Carousel";

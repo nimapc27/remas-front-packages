@@ -12,4 +12,56 @@
     flex: 0 0 auto;
     scroll-snap-align: start;
   }
+
+  .dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--rm-space-1);
+  }
+
+  .dotsOverlay {
+    display: inline-flex;
+    padding: var(--rm-space-1) 6px;
+    border-radius: var(--rm-radius-round);
+    background-color: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(4px);
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: var(--rm-radius-round);
+    background-color: var(--Base-Grays-Gray-11);
+    cursor: pointer;
+    transition:
+      width 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .dotSm {
+    width: var(--rm-space-1);
+    height: var(--rm-space-1);
+  }
+
+  .dotOverlay {
+    background-color: rgba(0, 37, 17, 0.35);
+  }
+
+  .dotActive {
+    width: 20px;
+    border-radius: 4px;
+    background-color: var(--Icon-CTA);
+  }
+
+  .dotSmActive {
+    width: 14px;
+    border-radius: var(--rm-radius-round);
+  }
+
+  .dotOverlayActive {
+    background-color: var(--Base-Primary-Primary-2);
+  }
 }

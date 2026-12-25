@@ -34,7 +34,7 @@ Total: **35 / 35**.
 | 25  | Icons                        | `Icon`                        | 2026-12-13   | Lightweight accessible SVG wrapper                                                                   |
 | 26  | Action                       | `ActionBar`                   | 2026-12-13   | Bottom/inline action bar container                                                                   |
 | 27  | Slider                       | `Slider`                      | 2026-12-13   | Native `<input type="range">`                                                                        |
-| 28  | Carousel                     | `Carousel`                    | 2026-12-13   | CSS scroll-snap carousel region                                                                      |
+| 28  | Carousel                     | `Carousel`, `CarouselDots`    | 2026-12-25   | CSS scroll-snap carousel region & dot pagination indicators                                          |
 | 29  | Banner                       | `Banner`                      | 2026-12-13   | Primary, secondary, light banners                                                                    |
 | 30  | Side menu                    | `SideMenu`                    | 2026-12-17   | Vertical navigation (`card`/`flush`, icons, badges, `linkComponent`, footer)                         |
 | 31  | AppBar / Header / Bottom nav | `AppBar`, `BottomNav`         | 2026-12-13   | Header & mobile bottom navigation                                                                    |

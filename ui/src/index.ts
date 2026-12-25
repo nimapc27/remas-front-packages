@@ -21,7 +21,12 @@ export {
 } from "./components/Button";
 export { Card, type CardProps } from "./components/Card";
 export { CardsList, type CardsListProps } from "./components/CardsList";
-export { Carousel, type CarouselProps } from "./components/Carousel";
+export {
+  Carousel,
+  CarouselDots,
+  type CarouselDotsProps,
+  type CarouselProps,
+} from "./components/Carousel";
 export { ChatBubble, type ChatBubbleProps } from "./components/ChatBubble";
 export { Chip, type ChipProps } from "./components/Chip";
 export { DatePicker, type DatePickerProps } from "./components/DatePicker";
