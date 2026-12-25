@@ -54,7 +54,7 @@ git -C packages pull
 هنگام تغییر هر پکیج:
 
 1. در صورت تغییر کد، فیلد `version` در `packages/<pkg>/package.json` را طبق semver افزایش دهید.
-2. در صورت تغییر exportها، propها، وابستگی‌ها یا اسکریپت‌ها، فایل `packages/<pkg>/README.md` را به‌روزرسانی کنید.
+2. در صورت تغییر exportها، propها، وابستگی‌ها یا اسکریپت‌ها، فایل `packages/<pkg>/README.md` را به‌روزرسانی کنید و تغییر را در [CHANGELOG.md](./CHANGELOG.md) ثبت کنید.
 3. ابتدا تغییرات را داخل `packages/` کامیت و پوش کنید:
 
    ```bash
