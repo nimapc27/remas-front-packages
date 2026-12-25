@@ -56,6 +56,18 @@ bun --filter @remas/ui storybook:build
 bun --filter @remas/ui test:watch
 ```
 
-## ۵. لیست کامپوننت‌ها
+## ۵. ابزارهای ریسپانسیو (`@remas/ui/responsive`)
+
+ثابت‌ها، توابع ساخت مدیا کوئری و هوک‌های SSR-safe در `@remas/ui` و `@remas/ui/responsive` اکسپورت شده‌اند:
+
+- `BREAKPOINTS` (`xs: 480`, `sm: 576`, `md: 768`, `lg: 992`, `xl: 1200`, `xxl: 1440`)
+- `MEDIA_QUERIES` (`mobile`, `tablet`, `desktop`)، `mediaDown(bp)`، `mediaUp(bp)`، `mediaBetween(min, max)`
+- هوک‌های `useMediaQuery(query, defaultValue)`، `useIsMobile(defaultValue)`، `useIsDesktop(defaultValue)`
+
+```tsx
+import { BREAKPOINTS, useIsMobile } from "@remas/ui/responsive";
+```
+
+## ۶. لیست کامپوننت‌ها
 
 فهرست کامل ۳۵ صفحه فیگما و وضعیت پیاده‌سازی در [COMPONENTS.md](./COMPONENTS.md) نگهداری می‌شود.

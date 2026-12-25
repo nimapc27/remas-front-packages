@@ -4,6 +4,14 @@
 
 ## 2026-12-25
 
+### `@remas/ui@1.8.0`
+
+- افزودن ماژول `@remas/ui/responsive` (`ui/src/responsive.ts`):
+  - ثابت‌های `BREAKPOINTS` و `MEDIA_QUERIES`
+  - توابع کمکی `mediaDown`، `mediaUp` و `mediaBetween`
+  - هوک‌های SSR-safe با `useSyncExternalStore`: `useMediaQuery`، `useIsMobile` و `useIsDesktop`
+- افزودن تست‌های واحد در `ui/src/responsive.test.tsx`.
+
 ### `@remas/ui@1.7.0` (`afb7bcd`)
 
 - همگام‌سازی کامل مقیاس تایپوگرافی `Typography` با فیگما (`Remas Design System`):
