@@ -6795,6 +6795,11 @@
             "description": "تصویر کالکشن.",
             "nullable": true
           },
+          "mobileImage": {
+            "type": "string",
+            "description": "تصویر کالکشن برای موبایل",
+            "nullable": true
+          },
           "products": {
             "type": "array",
             "items": {

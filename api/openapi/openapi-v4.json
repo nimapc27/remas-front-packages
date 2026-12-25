@@ -410,7 +410,7 @@
       "get": {
         "tags": ["Collection"],
         "summary": "فهرست کالکشن‌های فروش عمده",
-        "description": "بدون توکن و بدون ورودی قابل فراخوانی است.\r\nContent فهرست بازه‌های وزنی است. هر بازه Title و حداکثر ۴ کالکشن دارد.\r\nبازه‌ای که کالکشن نداشته باشد در خروجی نمی‌آید.\r\nهر کالکشن شامل Id، Title، Weight، Count، ImageCover و حداکثر ۴ تصویر است و فهرست محصولات ندارد.\r\nنتیجه تا ۲۴ ساعت در حافظه کش می‌شود.",
+        "description": "بدون توکن و بدون ورودی قابل فراخوانی است.\r\nContent فهرست بازه‌های وزنی است. هر بازه Title و حداکثر ۴ کالکشن دارد.\r\nبازه‌ای که کالکشن نداشته باشد در خروجی نمی‌آید.\r\nهر کالکشن شامل Id، Title، Weight، Count، ImageCover، MobileImageCover و حداکثر ۴ تصویر است و فهرست محصولات ندارد.\r\nنتیجه تا ۲۴ ساعت در حافظه کش می‌شود.",
         "responses": {
           "200": {
             "description": "فهرست کالکشن‌های فروش عمده، گروه‌بندی‌شده بر اساس بازه وزن.",
@@ -433,6 +433,7 @@
                           "CustomMade": 10,
                           "Count": 1,
                           "ImageCover": "Collection/rings.jpg",
+                          "MobileImageCover": "Collection/rings-mobile.jpg",
                           "Images": ["Contents/ring.jpg"]
                         }
                       ]
@@ -641,7 +642,7 @@
           },
           "customMade": {
             "type": "number",
-            "description": "میانگین درصد اجرت محصولات کالکشن پس از کسر تخفیف.",
+            "description": "میانگین درصد اجرت محصولات کالکشن.",
             "format": "float"
           },
           "count": {
@@ -652,6 +653,11 @@
           "imageCover": {
             "type": "string",
             "description": "مسیر تصویر کاور کالکشن.",
+            "nullable": true
+          },
+          "mobileImageCover": {
+            "type": "string",
+            "description": "مسیر تصویر کاور کالکشن برای موبایل. اگر ثبت نشده باشد null است.",
             "nullable": true
           },
           "images": {
