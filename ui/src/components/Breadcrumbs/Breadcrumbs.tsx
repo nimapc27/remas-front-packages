@@ -1,3 +1,5 @@
+import { ArrowLeft2 } from "@remas/icons";
+
 import styles from "./Breadcrumbs.module.css";
 
 export interface BreadcrumbItem {
@@ -28,6 +30,13 @@ export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
                 <a href={item.href} className={styles.link}>
                   {item.label}
                 </a>
+              )}
+              {!isLast && (
+                <ArrowLeft2
+                  size={12}
+                  className={styles.separator}
+                  aria-hidden="true"
+                />
               )}
             </li>
           );
