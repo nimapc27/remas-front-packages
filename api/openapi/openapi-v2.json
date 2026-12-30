@@ -186,7 +186,7 @@
       "post": {
         "tags": ["Account"],
         "summary": "ورود با کد یکبارمصرف",
-        "description": "کد و شماره را بررسی می‌کند. اگر کد درست باشد و مشتری وجود نداشته باشد، مشتری و آدرس پیش‌فرض ساخته می‌شوند.\r\nدر موفقیت، Content شامل توکن JWT و IsNewCustomer است. IsNewCustomer فقط وقتی true است که در همین درخواست مشتری ساخته شده باشد.\r\nکد نادرست پیام بررسی کد را می‌دهد و مسدود بودن پیام «با پشتیبانی تماس بگیرید» می‌دهد.",
+        "description": "Status این معانی را دارد:\r\n            \r\n    Init (0): ایجاد شده | Pending (1): در انتظار | Approved (2): تأیید شده | Rejected (3): رد شده",
         "requestBody": {
           "content": {
             "application/json-patch+json": {
@@ -237,14 +237,14 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Remas.API.Swagger.ApiSuccessResponse`1[Application.Features.Authentication.LoginWithOtpDto]"
+                  "$ref": "#/components/schemas/Remas.API.Swagger.ApiSuccessResponse`1[Application.DTOs.ServicesDto.AccountServices.AuthenticationDto]"
                 },
                 "example": {
                   "Message": "عملیات با موفقیت انجام شد",
                   "Success": true,
                   "Content": {
                     "Token": "sample.jwt.token",
-                    "IsNewCustomer": false
+                    "LoginStatus": 0
                   },
                   "Meta": null
                 }
@@ -6159,6 +6159,22 @@
         "additionalProperties": false,
         "description": "جمع معامله امروز."
       },
+      "Application.DTOs.ServicesDto.AccountServices.AuthenticationDto": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "nullable": true
+          },
+          "loginStatus": {
+            "enum": [0, 1, 2, 3],
+            "type": "integer",
+            "description": "مقادیر مجاز:\n* `0` = init — ایجاد شده\n* `1` = pending — در انتظار\n* `2` = Approved — تائید شده\n* `3` = Rejected — رد شده",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
       "Application.DTOs.SizeGuid.GetSizeGuidDto": {
         "type": "object",
         "properties": {
@@ -6614,22 +6630,6 @@
         "additionalProperties": false,
         "description": "ورود با شماره موبایل و رمز عبور."
       },
-      "Application.Features.Authentication.LoginWithOtpDto": {
-        "type": "object",
-        "properties": {
-          "isNewCustomer": {
-            "type": "boolean",
-            "description": "true یعنی در همین درخواست تأیید، مشتری جدید ساخته شده است. اگر مشتری از قبل وجود داشت، false است."
-          },
-          "token": {
-            "type": "string",
-            "description": "توکن JWT.",
-            "nullable": true
-          }
-        },
-        "additionalProperties": false,
-        "description": "نتیجه ورود با کد یکبارمصرف."
-      },
       "Application.Features.Authentication.RequestOTPDto": {
         "type": "object",
         "properties": {
@@ -6793,11 +6793,6 @@
           "image": {
             "type": "string",
             "description": "تصویر کالکشن.",
-            "nullable": true
-          },
-          "mobileImage": {
-            "type": "string",
-            "description": "تصویر کالکشن برای موبایل",
             "nullable": true
           },
           "products": {
@@ -8123,6 +8118,29 @@
         "additionalProperties": false,
         "description": "شکل واقعی پاسخ موفق اکشن‌هایی که OkResult را برمی‌گردانند.\r\nاین نوع فقط برای مستندات Swagger است و در اجرای API استفاده نمی‌شود."
       },
+      "Remas.API.Swagger.ApiSuccessResponse`1[Application.DTOs.ServicesDto.AccountServices.AuthenticationDto]": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "پیام نتیجه. در برخی پاسخ‌های موفق خالی است.",
+            "nullable": true
+          },
+          "success": {
+            "type": "boolean",
+            "description": "true یعنی عملیات موفق بوده است."
+          },
+          "content": {
+            "$ref": "#/components/schemas/Application.DTOs.ServicesDto.AccountServices.AuthenticationDto"
+          },
+          "meta": {
+            "description": "فراداده تکمیلی، معمولاً صفحه‌بندی. در بیشتر پاسخ‌ها خالی است.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "شکل واقعی پاسخ موفق اکشن‌هایی که OkResult را برمی‌گردانند.\r\nاین نوع فقط برای مستندات Swagger است و در اجرای API استفاده نمی‌شود."
+      },
       "Remas.API.Swagger.ApiSuccessResponse`1[Application.DTOs.SizeGuid.GetSizeGuidDto]": {
         "type": "object",
         "properties": {
@@ -8183,29 +8201,6 @@
           },
           "content": {
             "$ref": "#/components/schemas/Application.DTOs.Taline.TalineQuote"
-          },
-          "meta": {
-            "description": "فراداده تکمیلی، معمولاً صفحه‌بندی. در بیشتر پاسخ‌ها خالی است.",
-            "nullable": true
-          }
-        },
-        "additionalProperties": false,
-        "description": "شکل واقعی پاسخ موفق اکشن‌هایی که OkResult را برمی‌گردانند.\r\nاین نوع فقط برای مستندات Swagger است و در اجرای API استفاده نمی‌شود."
-      },
-      "Remas.API.Swagger.ApiSuccessResponse`1[Application.Features.Authentication.LoginWithOtpDto]": {
-        "type": "object",
-        "properties": {
-          "message": {
-            "type": "string",
-            "description": "پیام نتیجه. در برخی پاسخ‌های موفق خالی است.",
-            "nullable": true
-          },
-          "success": {
-            "type": "boolean",
-            "description": "true یعنی عملیات موفق بوده است."
-          },
-          "content": {
-            "$ref": "#/components/schemas/Application.Features.Authentication.LoginWithOtpDto"
           },
           "meta": {
             "description": "فراداده تکمیلی، معمولاً صفحه‌بندی. در بیشتر پاسخ‌ها خالی است.",

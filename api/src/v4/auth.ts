@@ -15,10 +15,24 @@ export type CheckCustomerCodeVM = {
   refCode?: string | null;
 };
 
-/** OpenAPI: Application.Features.Authentication.LoginWithOtpDto (openapi-v4.json) */
-export type LoginWithOtpDto = {
-  IsNewCustomer: boolean;
+/** OpenAPI: Domain.Enum.Customer.BusinessPartnerStatus / AuthenticationDto.loginStatus (openapi-v4.json) */
+export const LoginStatus = {
+  /** ایجاد شده */
+  Init: 0,
+  /** در انتظار */
+  Pending: 1,
+  /** تائید شده */
+  Approved: 2,
+  /** رد شده */
+  Rejected: 3,
+} as const;
+
+export type LoginStatus = (typeof LoginStatus)[keyof typeof LoginStatus];
+
+/** OpenAPI: Application.DTOs.ServicesDto.AccountServices.AuthenticationDto (openapi-v4.json) */
+export type AuthenticationDto = {
   Token: string | null;
+  LoginStatus: LoginStatus;
 };
 
 /** OpenAPI: POST /v4/BusinessPartnerCredential multipart.Type (openapi-v4.json) */

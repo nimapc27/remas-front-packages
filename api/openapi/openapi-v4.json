@@ -89,7 +89,7 @@
       "post": {
         "tags": ["Account"],
         "summary": "ورود با کد یکبارمصرف",
-        "description": "کد و شماره را بررسی می‌کند. اگر کد درست باشد و مشتری وجود نداشته باشد، مشتری و آدرس پیش‌فرض ساخته می‌شوند.\r\nدر موفقیت، Content شامل توکن JWT و IsNewCustomer است. IsNewCustomer فقط وقتی true است که در همین درخواست مشتری ساخته شده باشد.\r\nکد نادرست پیام بررسی کد را می‌دهد و مسدود بودن پیام «با پشتیبانی تماس بگیرید» می‌دهد.",
+        "description": "Status این معانی را دارد:\r\n            \r\n    Init (0): ایجاد شده | Pending (1): در انتظار | Approved (2): تأیید شده | Rejected (3): رد شده",
         "requestBody": {
           "content": {
             "application/json-patch+json": {
@@ -140,14 +140,14 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Remas.API.Swagger.ApiSuccessResponse`1[Application.Features.Authentication.LoginWithOtpDto]"
+                  "$ref": "#/components/schemas/Remas.API.Swagger.ApiSuccessResponse`1[Application.DTOs.ServicesDto.AccountServices.AuthenticationDto]"
                 },
                 "example": {
                   "Message": "عملیات با موفقیت انجام شد",
                   "Success": true,
                   "Content": {
                     "Token": "sample.jwt.token",
-                    "IsNewCustomer": false
+                    "LoginStatus": 0
                   },
                   "Meta": null
                 }
@@ -295,7 +295,7 @@
       "post": {
         "tags": ["BusinessPartnerCredential"],
         "summary": "ثبت یا ویرایش مشخصات همکار عمده",
-        "description": "مشتری از توکن Bearer شناسایی می‌شود. CityId، NickName و Type در فرم multipart/form-data اجباری هستند.\r\nبرای حفظ شماره جواز و لینک مجوز در ویرایش، مقدار قبلی آن‌ها را هم بفرستید. ارسال دوباره تصویر لازم نیست.\r\nContent در پاسخ موفق، شناسه رکورد مدارک همکار است.",
+        "description": "مشتری از توکن Bearer شناسایی می‌شود. CityId، NickName و Type در فرم multipart/form-data اجباری هستند.\r\nبرای حفظ شماره جواز و لینک مجوز در ویرایش، مقدار قبلی آن‌ها را هم بفرستید. ارسال دوباره تصویر لازم نیست.\r\nبرای ویترین‌دار، شماره و تصویر جواز کسب لازم است. برای فروشگاه اینترنتی، لینک اینماد لازم است.\r\nاگر مدارک لازم کامل نباشد Confirm برابر null می‌ماند و وضعیت init است. اگر کامل باشد Confirm برابر false می‌شود و وضعیت pending است.\r\nContent در پاسخ موفق، شناسه رکورد مدارک همکار است.",
         "requestBody": {
           "content": {
             "multipart/form-data": {
@@ -410,7 +410,7 @@
       "get": {
         "tags": ["Collection"],
         "summary": "فهرست کالکشن‌های فروش عمده",
-        "description": "بدون توکن و بدون ورودی قابل فراخوانی است.\r\nContent فهرست بازه‌های وزنی است. هر بازه Title و حداکثر ۴ کالکشن دارد.\r\nبازه‌ای که کالکشن نداشته باشد در خروجی نمی‌آید.\r\nهر کالکشن شامل Id، Title، Weight، Count، ImageCover، MobileImageCover و حداکثر ۴ تصویر است و فهرست محصولات ندارد.\r\nنتیجه تا ۲۴ ساعت در حافظه کش می‌شود.",
+        "description": "بدون توکن و بدون ورودی قابل فراخوانی است.\r\nContent فهرست بازه‌های وزنی است. هر بازه Title و حداکثر ۴ کالکشن دارد.\r\nبازه‌ای که کالکشن نداشته باشد در خروجی نمی‌آید.\r\nهر کالکشن شامل Id، Title، Weight، Count، ImageCover و حداکثر ۴ تصویر است و فهرست محصولات ندارد.\r\nنتیجه تا ۲۴ ساعت در حافظه کش می‌شود.",
         "responses": {
           "200": {
             "description": "فهرست کالکشن‌های فروش عمده، گروه‌بندی‌شده بر اساس بازه وزن.",
@@ -433,7 +433,6 @@
                           "CustomMade": 10,
                           "Count": 1,
                           "ImageCover": "Collection/rings.jpg",
-                          "MobileImageCover": "Collection/rings-mobile.jpg",
                           "Images": ["Contents/ring.jpg"]
                         }
                       ]
@@ -560,21 +559,21 @@
   },
   "components": {
     "schemas": {
-      "Application.Features.Authentication.LoginWithOtpDto": {
+      "Application.DTOs.ServicesDto.AccountServices.AuthenticationDto": {
         "type": "object",
         "properties": {
-          "isNewCustomer": {
-            "type": "boolean",
-            "description": "true یعنی در همین درخواست تأیید، مشتری جدید ساخته شده است. اگر مشتری از قبل وجود داشت، false است."
-          },
           "token": {
             "type": "string",
-            "description": "توکن JWT.",
             "nullable": true
+          },
+          "loginStatus": {
+            "enum": [0, 1, 2, 3],
+            "type": "integer",
+            "description": "مقادیر مجاز:\n* `0` = init — ایجاد شده\n* `1` = pending — در انتظار\n* `2` = Approved — تائید شده\n* `3` = Rejected — رد شده",
+            "format": "int32"
           }
         },
-        "additionalProperties": false,
-        "description": "نتیجه ورود با کد یکبارمصرف."
+        "additionalProperties": false
       },
       "Application.Features.Authentication.RequestOTPDto": {
         "type": "object",
@@ -653,11 +652,6 @@
           "imageCover": {
             "type": "string",
             "description": "مسیر تصویر کاور کالکشن.",
-            "nullable": true
-          },
-          "mobileImageCover": {
-            "type": "string",
-            "description": "مسیر تصویر کاور کالکشن برای موبایل. اگر ثبت نشده باشد null است.",
             "nullable": true
           },
           "images": {
@@ -925,7 +919,7 @@
         "additionalProperties": false,
         "description": "شکل واقعی پاسخ ناموفق متدهای BadResult.\r\nاین نوع فقط برای مستندات Swagger است و در اجرای API استفاده نمی‌شود."
       },
-      "Remas.API.Swagger.ApiSuccessResponse`1[Application.Features.Authentication.LoginWithOtpDto]": {
+      "Remas.API.Swagger.ApiSuccessResponse`1[Application.DTOs.ServicesDto.AccountServices.AuthenticationDto]": {
         "type": "object",
         "properties": {
           "message": {
@@ -938,7 +932,7 @@
             "description": "true یعنی عملیات موفق بوده است."
           },
           "content": {
-            "$ref": "#/components/schemas/Application.Features.Authentication.LoginWithOtpDto"
+            "$ref": "#/components/schemas/Application.DTOs.ServicesDto.AccountServices.AuthenticationDto"
           },
           "meta": {
             "description": "فراداده تکمیلی، معمولاً صفحه‌بندی. در بیشتر پاسخ‌ها خالی است.",

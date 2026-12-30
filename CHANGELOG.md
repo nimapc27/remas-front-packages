@@ -2,6 +2,15 @@
 
 تمام تغییرات پکیج‌های مشترک `@remas/*` در این فایل ثبت می‌شوند.
 
+## 2026-12-30
+
+### `@remas/api@0.4.0`
+
+- همگام‌سازی با `openapi-v2.json` و `openapi-v4.json`:
+  - جایگزینی `LoginWithOtpDto` با `AuthenticationDto` و `LoginStatus` (`Init: 0`, `Pending: 1`, `Approved: 2`, `Rejected: 3`) مطابق پاسخ جدید `POST /v4/Account/LoginWithOTP` و `POST /v2/Account/LoginWithOTP`.
+  - حذف `MobileImageCover` از `CollectionGroupDto` در `@remas/api/v4`.
+- به‌روزرسانی `api/scripts/update-swagger.ts`.
+
 ## 2026-12-25
 
 ### `@remas/ui@1.8.0`

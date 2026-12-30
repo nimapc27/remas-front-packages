@@ -1,7 +1,7 @@
 import { writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import axios from "axios";
+import axios, { type AxiosError } from "axios";
 
 const BASE_URL = "https://api.ws.dev.remasgallery.com/swagger";
 const OPENAPI_DIR = resolve(
@@ -27,7 +27,12 @@ async function updateSwagger(v: string) {
 
 for (const v of ["v1", "v2", "v4"]) {
   await updateSwagger(v).catch((error) => {
-    console.error(`Error updating ${v} swagger:`, error);
+    let msg = error;
+    if ((error as AxiosError).isAxiosError) {
+      msg = (error as AxiosError).message;
+    }
+
+    console.error(`Error updating ${v} swagger:`, msg);
     process.exit(1);
   });
 }

@@ -10,7 +10,7 @@
 | `@remas/icons` | `0.1.1` | [icons/README.md](./icons/README.md) | آیکن‌های `iconsax-reactjs` و آیکن‌های اختصاصی ریماس و بانک‌ها             |
 | `@remas/form`  | `0.2.6` | [form/README.md](./form/README.md)   | فیلدهای فرم متصل به Formik، Yup و `react-imask`                        |
 | `@remas/utils` | `0.2.2` | [utils/README.md](./utils/README.md) | ابزارهای تاریخ شمسی/میلادی (`date-fns-jalali`) و پردازش اعداد/متن فارسی |
-| `@remas/api`   | `0.3.1` | [api/README.md](./api/README.md)     | تایپ‌های OpenAPI (`v1`، `v2`، `v4`)، کلاینت Axios و خطایابی              |
+| `@remas/api`   | `0.4.0` | [api/README.md](./api/README.md)     | تایپ‌های OpenAPI (`v1`، `v2`، `v4`)، کلاینت Axios و خطایابی              |
 
 ## ۲. راه‌اندازی در پروژه میزبان
 

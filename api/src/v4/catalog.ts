@@ -6,7 +6,6 @@ export type CollectionGroupDto = {
   CustomMade: number;
   Count: number;
   ImageCover: string | null;
-  MobileImageCover: string | null;
   Images: string[] | null;
 };
 
