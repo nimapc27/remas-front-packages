@@ -20,6 +20,11 @@ export {
   type ButtonVariantProps,
 } from "./components/Button";
 export { Card, type CardProps } from "./components/Card";
+export {
+  CardNumber,
+  type CardNumberProps,
+  type CardNumberThumbnail,
+} from "./components/CardNumber";
 export { CardsList, type CardsListProps } from "./components/CardsList";
 export {
   Carousel,
@@ -54,6 +59,11 @@ export {
   ProgressBar,
   type ProgressBarProps,
 } from "./components/ProgressBar";
+export {
+  RequestCard,
+  type RequestCardProps,
+  type RequestCardRow,
+} from "./components/RequestCard";
 export { Riskometer, type RiskometerProps } from "./components/Riskometer";
 export { SearchBar, type SearchBarProps } from "./components/SearchBar";
 export {

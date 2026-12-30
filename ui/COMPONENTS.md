@@ -1,6 +1,6 @@
 # Remas UI (`@remas/ui`) — Component List
 
-Source: [Remas Design System (Figma)](https://www.figma.com/design/9ENYQXTYDU75KIULpwUmGI/Remas-Design-System) — Version: `1.1.1` | Last Updated: `2026-12-24T10:36:27.877Z`.
+Source: [Remas Design System (Figma)](https://www.figma.com/design/9ENYQXTYDU75KIULpwUmGI/Remas-Design-System) — Version: `1.1.2` | Last Updated: `2026-12-30T21:05:16.776Z`.
 Total: **35 / 35**.
 
 ## Components (35 pages, excluding Cover / Others / logo / Internal Only Canvas)
@@ -27,7 +27,7 @@ Total: **35 / 35**.
 | 18  | List                         | `List`                        | 2026-12-13   | Semantic `<ul>/<li>` with trailing slot                                                              |
 | 19  | Menu                         | `Menu`                        | 2026-12-13   | `role="menu"` / `menuitem`, danger state                                                             |
 | 20  | Selector                     | `Checkbox`, `Radio`, `Switch` | 2026-12-13   | Native `<input>` controls                                                                            |
-| 21  | Cards                        | `Card`                        | 2026-12-13   | Outlined, flat, elevated variants                                                                    |
+| 21  | Cards                        | `Card`, `RequestCard`         | 2026-12-31   | Outlined, flat, elevated cards + `RequestCard` (3-dot menu & `تاریخ` row from Figma `v1.1.2`)        |
 | 22  | Stepper                      | `Stepper`                     | 2026-12-13   | Ordered step indicator (`aria-current="step"`)                                                       |
 | 23  | Pagination                   | `Pagination`                  | 2026-12-13   | Accessible page nav (`aria-current="page"`)                                                          |
 | 24  | Breadcrumbs                  | `Breadcrumbs`                 | 2026-12-13   | Semantic breadcrumb trail                                                                            |
@@ -45,10 +45,11 @@ Total: **35 / 35**.
 
 ## Others Page Components (Added 2026-12-17)
 
-| Figma Node            | Package Component | Last Updated | Notes                                                                                                        |
-| --------------------- | ----------------- | ------------ | ------------------------------------------------------------------------------------------------------------ |
-| `Others / Info Bar`   | `InfoBar`         | 2026-12-17   | `size` (`sm`/`md`/`lg`), `project` (`remas`/`meltedGold`), `color` (`lightGold`/`lightGreen`/`gold`/`green`) |
-| `Others / Cards list` | `CardsList`       | 2026-12-17   | `orientation` (`vertical`/`horizontal`), `disabled`, `title`, `headerAction`                                 |
+| Figma Node                  | Package Component | Last Updated | Notes                                                                                                        |
+| --------------------------- | ----------------- | ------------ | ------------------------------------------------------------------------------------------------------------ |
+| `Others / Info Bar`         | `InfoBar`         | 2026-12-17   | `size` (`sm`/`md`/`lg`), `project` (`remas`/`meltedGold`), `color` (`lightGold`/`lightGreen`/`gold`/`green`) |
+| `Others / Cards list`       | `CardsList`       | 2026-12-17   | `orientation` (`vertical`/`horizontal`), `disabled`, `title`, `headerAction`                                 |
+| `Melted Gold / Card Number` | `CardNumber`      | 2026-12-31   | `debt` / `gettingPaid` / `canceled`, `copied` border, receipt `thumbnails` row (`56×56`, `6px` gap)          |
 
 ## Non-component Figma Pages
 

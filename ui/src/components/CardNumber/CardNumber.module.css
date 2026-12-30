@@ -1,0 +1,187 @@
+@layer ui {
+  .card {
+    border-radius: 16px;
+    background-color: var(--Surface-Background-BG-1);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    color: var(--Text-Normal);
+    font-family: inherit;
+  }
+
+  .elevated {
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.04);
+  }
+
+  .bordered {
+    border: 1px solid var(--Border-Divider-Normal);
+  }
+
+  .header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .canceled .header {
+    opacity: 0.35;
+  }
+
+  .accountInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .numberRow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 24px;
+  }
+
+  .bankLogo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  .number {
+    font-size: var(--rm-label-m-size);
+    line-height: var(--rm-label-m-line);
+    font-weight: 600;
+    color: var(--Text-Normal);
+    unicode-bidi: plaintext;
+  }
+
+  .ownerRow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--rm-label-s-size);
+    line-height: var(--rm-label-s-line);
+    color: var(--Text-Soft);
+  }
+
+  .ownerDivider {
+    width: 1px;
+    height: 14px;
+    background-color: var(--Border-Divider-Normal);
+  }
+
+  .iconAction {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--Icon-Normal);
+    cursor: pointer;
+    flex-shrink: 0;
+    border-radius: 6px;
+  }
+
+  .iconActionCopied {
+    color: var(--Icon-Weak);
+  }
+
+  .iconAction:disabled {
+    color: var(--Icon-Disable);
+    cursor: not-allowed;
+  }
+
+  .divider {
+    height: 1px;
+    background-color: var(--Border-Divider-Soft);
+    border: 0;
+    margin: 0;
+  }
+
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .amountBlock {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .amountLabel {
+    font-size: var(--rm-label-s-size);
+    line-height: var(--rm-label-s-line);
+    color: var(--Text-Soft);
+  }
+
+  .amountValueGroup {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+
+  .amountValue {
+    font-size: var(--rm-label-m-size);
+    line-height: var(--rm-label-m-line);
+    font-weight: 600;
+    color: var(--Text-Normal);
+  }
+
+  .amountUnit {
+    font-size: var(--rm-label-s-size);
+    line-height: var(--rm-label-s-line);
+    color: var(--Text-Soft);
+  }
+
+  .gettingPaidFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: var(--rm-label-s-size);
+    line-height: var(--rm-label-s-line);
+  }
+
+  .canceledTitle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: var(--rm-label-m-size);
+    line-height: var(--rm-label-m-line);
+    font-weight: 600;
+    color: var(--Text-Error);
+  }
+
+  .canceledNote {
+    font-size: var(--rm-label-s-size);
+    line-height: var(--rm-label-s-line);
+    color: var(--Text-Normal);
+  }
+
+  .thumbnails {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .thumbnail {
+    width: 56px;
+    height: 56px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid var(--Border-Divider-Soft);
+  }
+}

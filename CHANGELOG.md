@@ -2,6 +2,15 @@
 
 تمام تغییرات پکیج‌های مشترک `@remas/*` در این فایل ثبت می‌شوند.
 
+## 2026-12-31
+
+### `@remas/ui@1.9.0`
+
+- همگام‌سازی با نسخه `1.1.2` فایل فیگما (`Remas Design System`):
+  - افزودن کامپوننت `RequestCard` (`@remas/ui/RequestCard`) مطابق `Cards / Request` با عنوان رنگی (`tone`)، اسلات وضعیت (`status`)، منوی سه‌نقطه (`onMenuClick`) و ردیف `تاریخ`.
+  - افزودن کامپوننت `CardNumber` (`@remas/ui/CardNumber`) مطابق `Melted Gold / Card Number` با واریانت‌های `debt`، `gettingPaid` و `canceled`، حالت `copied` و ردیف تصاویر بندانگشتی رسید (`thumbnails` با ابعاد `56×56` و فاصله `6px`).
+  - به‌روزرسانی مستندات نسخه فیگما در `ui/package.json`، `ui/README.md` و `ui/COMPONENTS.md`.
+
 ## 2026-12-30
 
 ### `@remas/api@0.4.0`
