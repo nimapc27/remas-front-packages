@@ -4,6 +4,10 @@
 
 ## 2026-12-31
 
+### `@remas/ui@1.9.1`
+
+- به‌روزرسانی `storybook` و `@storybook/react-vite` به `^11.1.2`.
+
 ### `@remas/ui@1.9.0`
 
 - همگام‌سازی با نسخه `1.1.2` فایل فیگما (`Remas Design System`):

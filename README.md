@@ -6,7 +6,7 @@
 
 | پکیج           | نسخه    | مستندات                              | توضیح                                                                  |
 | -------------- | ------- | ------------------------------------ | ---------------------------------------------------------------------- |
-| `@remas/ui`    | `1.9.0` | [ui/README.md](./ui/README.md)       | دیزاین سیستم ریماس، توکن‌های فیگما (`tokens.css`)، Vitest و Storybook   |
+| `@remas/ui`    | `1.9.1` | [ui/README.md](./ui/README.md)       | دیزاین سیستم ریماس، توکن‌های فیگما (`tokens.css`)، Vitest و Storybook   |
 | `@remas/icons` | `0.1.1` | [icons/README.md](./icons/README.md) | آیکن‌های `iconsax-reactjs` و آیکن‌های اختصاصی ریماس و بانک‌ها             |
 | `@remas/form`  | `0.2.6` | [form/README.md](./form/README.md)   | فیلدهای فرم متصل به Formik، Yup و `react-imask`                        |
 | `@remas/utils` | `0.2.2` | [utils/README.md](./utils/README.md) | ابزارهای تاریخ شمسی/میلادی (`date-fns-jalali`) و پردازش اعداد/متن فارسی |
