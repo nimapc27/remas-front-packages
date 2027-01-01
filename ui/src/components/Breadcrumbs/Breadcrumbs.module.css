@@ -11,7 +11,7 @@
     font-size: var(--rm-label-s-size);
     line-height: var(--rm-label-s-line);
     font-weight: 400;
-    color: var(--Text-Strong);
+    color: var(--Text-Normal);
   }
 
   .item {
@@ -22,7 +22,7 @@
 
   .separator {
     flex-shrink: 0;
-    color: var(--Icon-Normal);
+    color: var(--Icon-Soft);
   }
 
   .link {
@@ -34,10 +34,11 @@
   }
 
   .link:hover {
-    color: var(--Text-Normal);
+    color: var(--Text-Strong);
   }
 
   .current {
     color: var(--Text-Normal);
+    opacity: 0.4;
   }
 }
